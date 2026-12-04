@@ -184,8 +184,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 .tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px;margin:42px auto 0}
 .tally div{padding:20px 10px;border-radius:20px;background:linear-gradient(160deg,rgba(255,92,138,.14),rgba(243,201,139,.06));border:1px solid rgba(255,209,220,.18)}
 .tally b{display:block;font:500 clamp(30px,5vw,46px)/1 Jost,sans-serif;color:var(--gold)}
-.tally b::after{content:"+";color:var(--rose2)}
-.tally div:last-child b::after{content:""}
+
 .tally span{display:block;margin-top:6px;font-size:17px;color:var(--soft);font-style:italic;line-height:1.25}
 @media(max-width:560px){.tally{grid-template-columns:minmax(0,1fr)}}
 .names svg{width:clamp(56px,8vw,84px);height:auto;overflow:visible}
@@ -195,15 +194,15 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 <section class="band intro">
   <div class="wrap reveal">
     <h2 class="h script">To my Jaan</h2>
-    <p class="lead">Today the whole world celebrates the day you arrived in it. Eight years and more of us, through every up and every down, and here we still are, together. So I built you a little corner of the internet that belongs only to you.</p>
+    <p class="lead">Today the whole world celebrates the day you arrived in it. Almost eight years of us, through every up and every down, and here we still are, together. So I built you a little corner of the internet that belongs only to you.</p>
     <div class="names reveal"><span class="script">Hassan</span>
       <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84 C20 62 4 46 4 28 C4 14 15 4 28 4 C38 4 46 10 50 19 C54 10 62 4 72 4 C85 4 96 14 96 28 C96 46 80 62 50 84Z"/></svg>
       <span class="script">Areeba</span></div>
-    <div class="since ui">8+ years · still choosing each other</div>
+    <div class="since ui">Since 13 December 2018 · still choosing each other</div>
     <div class="tally" id="tally">
-      <div><b data-to="2920">0</b><span>days of us, and counting</span></div>
-      <div><b data-to="70080">0</b><span>hours of loving you</span></div>
-      <div><b data-to="1">0</b><span>girl who is my whole world</span></div>
+      <div><b data-live="d">0</b><span>days of us, and counting</span></div>
+      <div><b data-live="h">0</b><span>hours of loving you</span></div>
+      <div><b data-to="1" class="one">0</b><span>girl who is my whole world</span></div>
     </div>
     <div id="cwrap" hidden><div class="since ui" id="clabel"></div><div class="count" id="count"></div></div>
   </div>
@@ -270,7 +269,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 <section class="band" id="us" style="background:linear-gradient(#1a0710,#2a0b1b 50%,#1a0710)">
   <div class="wrap">
     <h2 class="h script reveal">Hassan &amp; Areeba</h2>
-    <p class="sub reveal">Eight years and more, and my favourite place in the whole world is still right next to you. These ones move, just like you move me.</p>
+    <p class="sub reveal">Almost eight years, and my favourite place in the whole world is still right next to you. These ones move, just like you move me.</p>
     <div class="pols" id="pols"></div>
   </div>
 </section>
@@ -328,7 +327,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 </style>
 <section id="sky" aria-label="A night sky with a star for every day together">
   <canvas id="skycv"></canvas>
-  <div class="skytxt"><h2 class="script">Our sky</h2><p>2,920 stars, one for every day I have loved you. Tap anywhere to catch a shooting star and make a wish.</p></div>
+  <div class="skytxt"><h2 class="script">Our sky</h2><p><span id="starsN">2,914</span> stars, one for every day I have loved you. Tap anywhere to catch a shooting star and make a wish.</p></div>
   <div id="wishline" class="script"></div>
 </section>
 
@@ -449,7 +448,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
     <p class="sub">Some things are better said in ink. Tap the envelope.</p>
     <div class="env" id="env" role="button" tabindex="0" aria-label="Open the letter">
       <div class="back"></div>
-      <div class="paper"><div class="script">Meri Jaan,</div>More than eight years ago you walked into my life…</div>
+      <div class="paper"><div class="script">Meri Jaan,</div>Almost eight years ago you walked into my life…</div>
       <div class="front"></div>
       <div class="flap"></div>
       <div class="seal">A</div>
@@ -465,11 +464,11 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
     <div id="ltext">
       <p>Happy 22nd birthday, my love.</p>
       <p>I have started this letter a hundred times in my head, and every time I realise there is no sentence big enough to hold what you mean to me. But today is your day, so I am going to try anyway.</p>
-      <p>More than eight years ago you walked into my life, and without either of us knowing it, my whole world quietly rearranged itself around you. We were so young then. We didn't know anything about life, about love, about how hard and how beautiful the road ahead was going to be. We only knew that we wanted to walk it together.</p>
+      <p>Almost eight years ago you walked into my life, and without either of us knowing it, my whole world quietly rearranged itself around you. We were so young then. We didn't know anything about life, about love, about how hard and how beautiful the road ahead was going to be. We only knew that we wanted to walk it together.</p>
       <p>And what a road it has been, Areeba. We have laughed until our stomachs hurt and cried until our eyes were swollen. We have fought over the silliest things and made up over even sillier ones. There were days I didn't understand you, and days you had every reason to give up on me. There were seasons when it felt like the whole world was standing between us. We have been through so much, more than most people ever have to go through to stay together.</p>
       <p>But we stayed. Through every up and every down, through every storm, you held my hand a little tighter instead of letting it go. Do you know how rare that is? Do you know how lucky that makes me?</p>
       <p>You are my habit and my home. You are the first person I want to tell when something good happens, and the only person I want to hold when something goes wrong. You are my best friend, my peace on loud days and my laughter on quiet ones. You are the reason I work harder, dream bigger, and try every single day to become a better man. Meri Dunia, I don't call you that because it sounds romantic. You really are my world. Every version of my future that I imagine has you right in the middle of it.</p>
-      <p>I love the way you check the mirror before every photo, as if you are not already the most beautiful girl in it. I love your silly faces, your dramatic sighs, your red lipstick and your messy hair days, and the way you manage to be angry and adorable at exactly the same time. I love that after eight years, you still make my heart do that same silly little flip it did at the very beginning.</p>
+      <p>I love the way you check the mirror before every photo, as if you are not already the most beautiful girl in it. I love your silly faces, your dramatic sighs, your red lipstick and your messy hair days, and the way you manage to be angry and adorable at exactly the same time. I love that after all these years, you still make my heart do that same silly little flip it did at the very beginning.</p>
       <p>I know I am not perfect. I know I have hurt you sometimes, and that there were moments I should have been softer, more patient, more present. Thank you for forgiving me, for believing in me, and for loving me even when I made it hard. I promise to spend the rest of my life making it easy.</p>
       <p>Soon, In shaa Allah, you won't just be my girlfriend. You will be my wife. I will get to start every morning with you, argue with you about what to eat, hold your hand at every family gathering, and light the candles on every one of your birthdays, until we are old and grey and still teasing each other. That is the only future I want.</p>
       <p>So today, on your 22nd birthday, I want you to know this: you are loved. Deeply, completely, endlessly. Not just today, but on the ordinary days too, the tired days and the difficult days. Whatever life brings next, you will never face it alone. I am yours, and I will always choose you. Today, tomorrow, and every day after.</p>
@@ -676,13 +675,16 @@ function showMidnight(){const b=bday();$("#mh").textContent=`Happy ${b.age}${ord
 $("#midnight").addEventListener("click",e=>{if(e.target.id==="midnight")$("#mgo").click()});
 $("#mgo").addEventListener("click",()=>{$("#midnight").classList.remove("on");if(au.paused){au.play().then(()=>mus.classList.add("on")).catch(()=>{})}burst(innerWidth/2,innerHeight/2,120,1.2)});
 
-/* ---------- days counter ---------- */
-const tio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;tio.disconnect();document.querySelectorAll("#tally b").forEach(b=>{const to=+b.dataset.to,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/2200),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=v.toLocaleString("en-US");if(k<1)requestAnimationFrame(f)})(t0)})}),{threshold:.4});
+/* ---------- days counter: live since 13 December 2018, Pakistan time ---------- */
+const US_START=Date.UTC(2018,11,12,19);const usNow=()=>({d:Math.floor((Date.now()-US_START)/864e5),h:Math.floor((Date.now()-US_START)/36e5)});
+$("#starsN").textContent=usNow().d.toLocaleString("en-US");let tallyLive=false;
+setInterval(()=>{if(!tallyLive)return;const v=usNow();document.querySelectorAll("#tally b[data-live]").forEach(b=>b.textContent=v[b.dataset.live].toLocaleString("en-US"))},1000);
+const tio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;tio.disconnect();document.querySelectorAll("#tally b").forEach(b=>{const to=b.dataset.live?usNow()[b.dataset.live]:+b.dataset.to,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/2200),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=v.toLocaleString("en-US");if(k<1)requestAnimationFrame(f);else if(b.dataset.live)tallyLive=true})(t0)})}),{threshold:.4});
 tio.observe($("#tally"));
 
 /* ---------- our story ---------- */
 const STORY=[
- [30,"Where it began","More than eight years ago, two kids met with no idea that they were meeting their forever."],
+ [30,"Where it began","13 December 2018. Two kids met with no idea that they were meeting their forever."],
  [10,"Growing up together","Every year we grew a little older, a little wiser, and somehow a lot closer."],
  [31,"The ups and the downs","Not every day was easy. Some days we fought, some days the whole world felt against us."],
  [18,"Still us","And through every storm, we kept choosing each other. Again and again and again."],
@@ -691,14 +693,14 @@ const deck=$("#sdeck"),story=$("#story");
 deck.innerHTML=STORY.map(([i],k)=>`<figure class="sc"><img src="md/${P[i][0]}" alt="Hassan and Areeba" loading="lazy" style="object-position:${pos(P[i])}"></figure>`).join("");
 $("#sdots").innerHTML=STORY.map(()=>"<i></i>").join("");
 const scs=[...deck.children],dots=[...$("#sdots").children];let sAct=-1;
-function setChapter(i){if(i===sAct)return;sAct=i;const t=$("#stxt");t.classList.add("swap");setTimeout(()=>{$("#sch").textContent=`Chapter ${i+1} of ${STORY.length}`;$("#sh").textContent=STORY[i][1];$("#sp").textContent=STORY[i][2];t.classList.remove("swap")},sAct===0&&!$("#sh").textContent?0:260);dots.forEach((d,k)=>d.classList.toggle("on",k===i))}
+function setChapter(i){if(i===sAct)return;sAct=i;const t=$("#stxt");t.classList.add("swap");setTimeout(()=>{$("#sch").textContent=`Chapter ${i+1} of ${STORY.length}`+(i===0?" · where it all began":"");$("#sh").textContent=STORY[i][1];$("#sp").textContent=STORY[i][2];t.classList.remove("swap")},sAct===0&&!$("#sh").textContent?0:260);dots.forEach((d,k)=>d.classList.toggle("on",k===i))}
 function storyTick(){const r=story.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),f=p*(STORY.length-1)+.0001;
   scs.forEach((c,i)=>{const d=i-f;let tf,op;if(d<0){tf=`translate(-50%,-50%) translate3d(${d*-70}%,${d*60}%,${-d*80}px) rotate(${d*-14}deg) rotateY(${d*-25}deg)`;op=Math.max(0,1+d*1.3)}else{tf=`translate(-50%,-50%) translate3d(${d*22}px,${d*-20}px,${-d*110}px) rotate(${(i%2?1:-1)*d*3.5}deg)`;op=Math.max(0,1-d*.22)}c.style.transform=tf;c.style.opacity=op;c.style.zIndex=100-Math.round(d*10)});
   setChapter(Math.min(STORY.length-1,Math.round(f)))}
 addEventListener("scroll",()=>requestAnimationFrame(storyTick),{passive:true});addEventListener("resize",storyTick);storyTick();
 
 /* ---------- 22 reasons ---------- */
-const REASONS=["Your smile fixes my worst days.","You stayed through every up and every down.","The way you say my name.","Your silly faces. Yes, especially that one.","You make ordinary days feel like Eid.","You believe in me even when I don't.","Your laugh is my favourite sound in the world.","You are the prettiest girl in every room, every time.","You forgive me even when I don't deserve it.","Eight years, and I am still not bored of you for a second.","You get angry and cute at exactly the same time.","You know me better than I know myself.","Every single mirror selfie of yours is a masterpiece.","You are my calm in the middle of chaos.","You make me want to become a better man.","Your heart is softer than you let people see.","You are my best friend and my love, in one person.","You make red lipstick look like art.","In every storm, you hold my hand a little tighter.","You are going to be my wife.","With you, I am home.","You are simply you, and that is everything."];
+const REASONS=["Your smile fixes my worst days.","You stayed through every up and every down.","The way you say my name.","Your silly faces. Yes, especially that one.","You make ordinary days feel like Eid.","You believe in me even when I don't.","Your laugh is my favourite sound in the world.","You are the prettiest girl in every room, every time.","You forgive me even when I don't deserve it.","Almost eight years, and I am still not bored of you for a second.","You get angry and cute at exactly the same time.","You know me better than I know myself.","Every single mirror selfie of yours is a masterpiece.","You are my calm in the middle of chaos.","You make me want to become a better man.","Your heart is softer than you let people see.","You are my best friend and my love, in one person.","You make red lipstick look like art.","In every storm, you hold my hand a little tighter.","You are going to be my wife.","With you, I am home.","You are simply you, and that is everything."];
 const BC=[["#ff5c8a","#c2185b"],["#ffb3c8","#ff6f96"],["#f3c98b","#d79a4e"],["#ff8fb0","#e0436f"],["#fff0f4","#ffb3c8"]];
 const bsky=$("#bsky");let popped=0;
 bsky.innerHTML=REASONS.map((_,i)=>{const c=BC[i%BC.length];return `<button class="bl" data-i="${i}" aria-label="Balloon ${i+1}" style="--x:${(4+((i*37)%88))}%;--d:${11+(i*7)%9}s;--dl:-${(i*1.37)%14}s;--c:${c[0]};--c2:${c[1]}"><span>${i+1}</span></button>`}).join("");
@@ -707,7 +709,7 @@ bsky.addEventListener("click",e=>{const b=e.target.closest(".bl");if(!b||b.class
 /* ---------- our sky ---------- */
 const sky=$("#sky"),sc=$("#skycv"),sx=sc.getContext("2d");let SW,SH,stars=[],shoots=[],skyOn=false,cons=[],consT=0;
 const WISHES=["I wish you a year as beautiful as your smile.","May every dream of yours find its way to you.","I wish for your laugh to fill every home we ever live in.","May you never once doubt how loved you are.","I wish for a lifetime of birthdays, every one of them with me.","May Allah keep you happy, healthy, and mine.","I wish you peace on the hard days and a party on the good ones.","May this be the best year of your life, until the next one.","I wish I could give you the whole sky. For now, here's a piece of it."];let wi=0;
-function sizeSky(){const d=Math.min(devicePixelRatio,2);SW=sky.clientWidth;SH=sky.clientHeight;sc.width=SW*d;sc.height=SH*d;sx.setTransform(d,0,0,d,0,0);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;stars=Array.from({length:2920},()=>({x:rnd()*SW,y:rnd()*SH*.95,r:rnd()<.04?1.4+rnd():.35+rnd()*.8,p:rnd()*6,s:.5+rnd()*2}));const cx=SW/2,cy=SH*.52,k=Math.min(SW,SH)/44;cons=Array.from({length:16},(_,i)=>{const t=i/16*Math.PI*2;return{x:cx+16*Math.sin(t)**3*k,y:cy-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*k}})}
+function sizeSky(){const d=Math.min(devicePixelRatio,2);SW=sky.clientWidth;SH=sky.clientHeight;sc.width=SW*d;sc.height=SH*d;sx.setTransform(d,0,0,d,0,0);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;stars=Array.from({length:usNow().d},()=>({x:rnd()*SW,y:rnd()*SH*.95,r:rnd()<.04?1.4+rnd():.35+rnd()*.8,p:rnd()*6,s:.5+rnd()*2}));const cx=SW/2,cy=SH*.52,k=Math.min(SW,SH)/44;cons=Array.from({length:16},(_,i)=>{const t=i/16*Math.PI*2;return{x:cx+16*Math.sin(t)**3*k,y:cy-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*k}})}
 sizeSky();addEventListener("resize",sizeSky);
 function shoot(x,y){const a=Math.PI*(.15+Math.random()*.15)*(Math.random()<.5?1:-1)+Math.PI/2*0;const dir=Math.random()<.5?-1:1;shoots.push({x:x??Math.random()*SW,y:y??Math.random()*SH*.4,vx:dir*(7+Math.random()*4),vy:3+Math.random()*2.5,l:1})}
 sky.addEventListener("click",e=>{const r=sky.getBoundingClientRect();shoot(e.clientX-r.left,e.clientY-r.top);const w=$("#wishline");w.style.opacity=0;setTimeout(()=>{w.textContent=WISHES[wi++%WISHES.length];w.style.opacity=1},250)});
