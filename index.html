@@ -132,7 +132,7 @@ body.in #mus{display:grid}
 <canvas id="amb"></canvas>
 <canvas id="fx"></canvas>
 <nav aria-label="Sections">
-  <a href="#home">Home</a><a href="#story">Our story</a><a href="#you">You</a><a href="#us">Us</a><a href="#reasons">22 reasons</a><a href="#sky">Our sky</a><a href="#film">Our film</a><a href="#coupons">Coupons</a><a href="#wish">Make a wish</a><a href="#letter">Letter</a>
+  <a href="#home">Home</a><a href="#story">Our story</a><a href="#you">You</a><a href="#us">Us</a><a href="#reasons">22 reasons</a><a href="#sky">Our sky</a><a href="#film">Our film</a><a href="#coupons">Coupons</a><a href="#wish">Make a wish</a><a href="#letter">Letter</a><a href="#anniv" id="annivNav">8 years 🔒</a>
 </nav>
 <button id="mus" aria-label="Play or pause music"><span class="eq"><i></i><i></i><i></i><i></i></span></button>
 <div id="mtitle"></div>
@@ -194,7 +194,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 <section class="band intro">
   <div class="wrap reveal">
     <h2 class="h script">To my Jaan</h2>
-    <p class="lead">Today the whole world celebrates the day you arrived in it. Almost eight years of us, through every up and every down, and here we still are, together. So I built you a little corner of the internet that belongs only to you.</p>
+    <p class="lead">Today the whole world celebrates the day you arrived in it. <span data-y8>Almost eight years</span> of us, through every up and every down, and here we still are, together. So I built you a little corner of the internet that belongs only to you.</p>
     <div class="names reveal"><span class="script">Hassan</span>
       <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84 C20 62 4 46 4 28 C4 14 15 4 28 4 C38 4 46 10 50 19 C54 10 62 4 72 4 C85 4 96 14 96 28 C96 46 80 62 50 84Z"/></svg>
       <span class="script">Areeba</span></div>
@@ -269,7 +269,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 <section class="band" id="us" style="background:linear-gradient(#1a0710,#2a0b1b 50%,#1a0710)">
   <div class="wrap">
     <h2 class="h script reveal">Hassan &amp; Areeba</h2>
-    <p class="sub reveal">Almost eight years, and my favourite place in the whole world is still right next to you. These ones move, just like you move me.</p>
+    <p class="sub reveal"><span data-y8>Almost eight years</span>, and my favourite place in the whole world is still right next to you. These ones move, just like you move me.</p>
     <div class="pols" id="pols"></div>
   </div>
 </section>
@@ -448,7 +448,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
     <p class="sub">Some things are better said in ink. Tap the envelope.</p>
     <div class="env" id="env" role="button" tabindex="0" aria-label="Open the letter">
       <div class="back"></div>
-      <div class="paper"><div class="script">Meri Jaan,</div>Almost eight years ago you walked into my life…</div>
+      <div class="paper"><div class="script">Meri Jaan,</div><span data-y8>Almost eight years</span> ago you walked into my life…</div>
       <div class="front"></div>
       <div class="flap"></div>
       <div class="seal">A</div>
@@ -464,7 +464,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
     <div id="ltext">
       <p>Happy 22nd birthday, my love.</p>
       <p>I have started this letter a hundred times in my head, and every time I realise there is no sentence big enough to hold what you mean to me. But today is your day, so I am going to try anyway.</p>
-      <p>Almost eight years ago you walked into my life, and without either of us knowing it, my whole world quietly rearranged itself around you. We were so young then. We didn't know anything about life, about love, about how hard and how beautiful the road ahead was going to be. We only knew that we wanted to walk it together.</p>
+      <p><span data-y8>Almost eight years</span> ago you walked into my life, and without either of us knowing it, my whole world quietly rearranged itself around you. We were so young then. We didn't know anything about life, about love, about how hard and how beautiful the road ahead was going to be. We only knew that we wanted to walk it together.</p>
       <p>And what a road it has been, Areeba. We have laughed until our stomachs hurt and cried until our eyes were swollen. We have fought over the silliest things and made up over even sillier ones. There were days I didn't understand you, and days you had every reason to give up on me. There were seasons when it felt like the whole world was standing between us. We have been through so much, more than most people ever have to go through to stay together.</p>
       <p>But we stayed. Through every up and every down, through every storm, you held my hand a little tighter instead of letting it go. Do you know how rare that is? Do you know how lucky that makes me?</p>
       <p>You are my habit and my home. You are the first person I want to tell when something good happens, and the only person I want to hold when something goes wrong. You are my best friend, my peace on loud days and my laughter on quiet ones. You are the reason I work harder, dream bigger, and try every single day to become a better man. Meri Dunia, I don't call you that because it sounds romantic. You really are my world. Every version of my future that I imagine has you right in the middle of it.</p>
@@ -477,6 +477,65 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
     <p class="sign">Forever and always yours,<br>Hassan</p>
   </div>
 </div>
+
+<!-- ============ 8TH ANNIVERSARY (unlocks 13 Dec) ============ -->
+<style>
+#anniv{text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(243,201,139,.12),transparent 60%),linear-gradient(#1a0710,#2a0b1b 60%,#1a0710)}
+.alock{display:grid;justify-items:center;gap:6px}
+.lock{position:relative;width:130px;height:168px;margin:10px auto 6px;cursor:pointer;border:0;background:none;padding:0}
+.lock .sh{position:absolute;left:24px;top:0;width:82px;height:96px;border:15px solid #e9bd7a;border-bottom:0;border-radius:44px 44px 0 0;transform-origin:85% 100%;transition:transform .8s cubic-bezier(.3,1.6,.5,1);box-shadow:inset 0 4px 6px rgba(255,255,255,.35)}
+.lock .bd{position:absolute;left:0;bottom:0;width:130px;height:100px;border-radius:20px;background:linear-gradient(145deg,#f7d79f,#c98f45 70%,#a9742f);box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.5),0 0 60px rgba(243,201,139,.25)}
+.lock .bd::before{content:"";position:absolute;left:50%;top:30px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#5a2a10}
+.lock .bd::after{content:"";position:absolute;left:50%;top:44px;width:8px;height:26px;margin-left:-4px;border-radius:0 0 4px 4px;background:#5a2a10}
+.lock.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:rotate(-8deg)}40%,80%{transform:rotate(8deg)}}
+#anniv.opening .lock .sh{transform:translateY(-30px) rotate(28deg)}
+#anniv.opening .alock{animation:lockaway .9s .9s forwards}
+@keyframes lockaway{to{opacity:0;transform:scale(1.4) translateY(-30px);filter:blur(6px)}}
+.alock .t{font-size:clamp(20px,2.4vw,24px);color:var(--soft);font-style:italic;max-width:30em;margin:6px auto 0}
+.atip{min-height:1.6em;font:500 15px Jost,sans-serif;color:var(--gold)}
+.acount{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.acount div{min-width:72px;padding:10px 6px;border-radius:14px;background:rgba(243,201,139,.08);border:1px solid rgba(243,201,139,.25);font:500 28px/1.1 Jost,sans-serif;color:#fff}
+.acount small{display:block;font-size:11px;color:var(--soft);font-weight:400}
+.aopen{display:none}
+#anniv.open .alock{display:none}
+#anniv.open .aopen{display:block;animation:inup 1.2s both}
+.adates{font:500 15px Jost,sans-serif;color:var(--gold);margin-bottom:4px}
+.anote{max-width:34em;margin:0 auto 34px;font-size:clamp(21px,2.4vw,25px);color:#fff;text-wrap:balance}
+.afilm{display:flex;justify-content:center;margin:10px 0 46px}
+.afilm .phone{transform:none}
+.prs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;perspective:1400px;max-width:1000px;margin:0 auto}
+@media(max-width:760px){.prs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pr{position:relative;height:200px;border:0;padding:0;background:none;cursor:pointer}
+.pr .cpi{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.pr.flip .cpi{transform:rotateY(180deg)}
+.prf,.prb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:grid;place-items:center;padding:16px}
+.prf{background:linear-gradient(150deg,#5a1638,#2a0b1b);border:1px solid rgba(243,201,139,.35);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.prf b{display:block;font:400 74px/1 "Great Vibes",cursive;color:var(--gold)}
+.prf small{font:13px Jost,sans-serif;color:var(--soft)}
+.prb{transform:rotateY(180deg);background:var(--paper);color:#5a1236;font:400 21px/1.3 "Cormorant Garamond",Georgia,serif}
+.asign{margin-top:40px;font-family:"Great Vibes",cursive;font-size:44px;color:var(--gold)}
+</style>
+<section class="band" id="anniv">
+  <div class="wrap">
+    <h2 class="h script reveal">Eight years of us</h2>
+    <div class="alock reveal" id="alock">
+      <button class="lock" id="lockBtn" aria-label="Locked until 13 December"><span class="sh"></span><span class="bd"></span></button>
+      <div class="atip" id="atip"></div>
+      <p class="t">This one is locked until <b>13 December</b>, the day we turn eight. Come back then, Meri Jaan. It's worth the wait.</p>
+      <div class="acount" id="acount"></div>
+    </div>
+    <div class="aopen" id="aopen">
+      <div class="adates">13.12.2018 → 13.12.2026</div>
+      <p class="anote">Eight years ago today, two kids started something neither of them understood. Today I understand it perfectly: it was you, and it was always going to be you. Happy anniversary, Meri Jaan. Here's to eight more, and eighty after that.</p>
+      <div class="afilm"><div class="phone"><video id="avid" data-src="video/anniversary.mp4" poster="video/anniversary-poster.jpg" controls playsinline preload="none"></video></div></div>
+      <h3 class="h script" style="font-size:clamp(40px,5.5vw,60px)">8 years, 8 promises</h3>
+      <p class="sub">One for every year you've given me. Tap each one.</p>
+      <div class="prs" id="prs"></div>
+      <div class="asign">Forever yours, Hassan</div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ FOOTER ============ -->
 <style>
@@ -590,7 +649,7 @@ yes.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")tease(e)});
 yes.addEventListener("pointerdown",e=>{if(STEPS[step].tease&&teased<3)tease(e)});
 yes.addEventListener("click",e=>{if(STEPS[step].tease&&teased<3){tease(e);return}sayYes()});
 function sayYes(){startMusic();const r=yes.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,step===STEPS.length-1?160:40,step===STEPS.length-1?1.3:.7);if(step<STEPS.length-1){step++;resetNo();setStep();return}$("#gdone").classList.add("on");rain(200);setTimeout(enterSite,2400)}
-function enterSite(){gate.classList.add("gone");gate.setAttribute("aria-hidden","true");resetNo();document.body.classList.remove("locked");toSongs();if(!revealed){revealed=true;scrollTo(0,0);document.body.classList.add("in");startHero();if(bday().today)setTimeout(()=>fireworks(7),1800)}}
+function enterSite(){gate.classList.add("gone");gate.setAttribute("aria-hidden","true");resetNo();document.body.classList.remove("locked");toSongs();if(!revealed){revealed=true;scrollTo(0,0);document.body.classList.add("in");startHero();if(bday().today)setTimeout(()=>fireworks(7),1800);if(typeof annivToday==="function"&&annivToday())setTimeout(showAnnivTakeover,2200)}}
 $("#again").addEventListener("click",()=>{scrollTo(0,0);showGate()});
 
 /* ---------- music ---------- */
@@ -666,14 +725,14 @@ $("#reader").addEventListener("click",e=>{if(e.target.id==="reader")$("#reader")
 let wasBefore=bday().before;
 function tickCount(){const b=bday(),k=$("#kick"),c=$("#count");
   if(b.before){const d=b.start-b.now,h=d/36e5|0,m=d/6e4%60|0,s=d/1e3%60|0,p=v=>String(v).padStart(2,"0");k.textContent=`Your ${b.age}${ord(b.age)} birthday begins in ${p(h)}:${p(m)}:${p(s)}`;$("#cwrap").hidden=false;$("#clabel").textContent=`Counting down to 5 December, your ${b.age}${ord(b.age)}`;c.innerHTML=[[h,"hours"],[m,"minutes"],[s,"seconds"]].map(([v,l])=>`<div>${String(v).padStart(2,"0")}<small>${l}</small></div>`).join("")}
-  else{$("#cwrap").hidden=true;k.textContent=b.today?`5 December · Happy ${b.age}${ord(b.age)} birthday, Janu`:"5 December 2004 · the day the world got luckier";if(wasBefore&&document.body.classList.contains("in")){wasBefore=false;showMidnight()}}}
+  else{$("#cwrap").hidden=true;k.textContent=b.today?`5 December · Happy ${b.age}${ord(b.age)} birthday, Janu`:(Date.now()>=Date.UTC(2026,11,12,19)&&Date.now()<Date.UTC(2026,11,13,19))?"13 December · eight years of us, Janu":"5 December 2004 · the day the world got luckier";if(wasBefore&&document.body.classList.contains("in")){wasBefore=false;showMidnight()}}}
 tickCount();setInterval(tickCount,1000);
 
 
 /* ---------- midnight takeover ---------- */
 function showMidnight(){const b=bday();$("#mh").textContent=`Happy ${b.age}${ord(b.age)} Birthday, Areeba`;$("#midnight").classList.add("on");fireworks(12);rain(200)}
 $("#midnight").addEventListener("click",e=>{if(e.target.id==="midnight")$("#mgo").click()});
-$("#mgo").addEventListener("click",()=>{$("#midnight").classList.remove("on");if(au.paused){au.play().then(()=>mus.classList.add("on")).catch(()=>{})}burst(innerWidth/2,innerHeight/2,120,1.2)});
+$("#mgo").addEventListener("click",()=>{$("#midnight").classList.remove("on");if($("#midnight").dataset.mode==="anniv"){$("#midnight").dataset.mode="";$("#anniv").scrollIntoView({behavior:"smooth"})}if(au.paused){au.play().then(()=>mus.classList.add("on")).catch(()=>{})}burst(innerWidth/2,innerHeight/2,120,1.2)});
 
 /* ---------- days counter: live since 13 December 2018, Pakistan time ---------- */
 const US_START=Date.UTC(2018,11,12,19);const usNow=()=>({d:Math.floor((Date.now()-US_START)/864e5),h:Math.floor((Date.now()-US_START)/36e5)});
@@ -727,6 +786,28 @@ function skyTick(t){if(!skyOn)return;sx.clearRect(0,0,SW,SH);for(const s of star
 const COUPONS=[["One long drive","Your playlist only. I won't touch the aux, promise."],["Your favourite breakfast","Made by me. It might be a little burnt, but it will be made with love."],["One argument, auto-win","Use it anytime. You win, no discussion."],["A day of yes","A whole day where you choose everything and I say yes."],["Unlimited hugs","No questions asked, no limit, no expiry."],["One surprise date","Planned completely by me. All you have to do is show up looking cute."]];
 $("#cps").innerHTML=COUPONS.map(([t,d],i)=>`<button class="cp reveal" aria-label="Love coupon: ${t}"><span class="cpi"><span class="cpf"><span><b>Love coupon · No. ${i+1}</b><span class="script">${t}</span><small>tap to reveal</small></span></span><span class="cpb"><span><span class="cpt">${d}</span><small>Valid forever · signed, Hassan</small></span></span></span></button>`).join("");
 document.querySelectorAll(".cp").forEach(c=>{io.observe(c);c.addEventListener("click",()=>{c.classList.toggle("flip");if(c.classList.contains("flip")){const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,22,.5)}})});
+
+
+/* ---------- 8th anniversary: locked until 13 Dec 2026, 00:00 Pakistan time ---------- */
+const ANNIV=Date.UTC(2026,11,12,19),annivOpen=()=>Date.now()>=ANNIV,annivToday=()=>annivOpen()&&Date.now()<ANNIV+864e5;
+const anv=$("#anniv");let anvShown=false,annivWas=annivOpen();
+function y8(){const o=annivOpen();document.querySelectorAll("[data-y8]").forEach(e=>e.textContent=o?"Eight years":"Almost eight years");REASONS[9]=(o?"Eight years":"Almost eight years")+", and I am still not bored of you for a second.";$("#annivNav").textContent=o?"8 years ♥":"8 years 🔒"}
+y8();
+const PROMISES=["I promise to choose you, every single day.","I promise to listen, even when I think I'm right.","I promise to make you laugh on your worst days.","I promise to keep every silly face of yours safe forever.","I promise to stand beside you in front of the whole world.","I promise never to let a fight end without \"I love you\".","I promise to keep learning you, year after year.","I promise to make you mine forever, In shaa Allah, and to deserve you every day after."];
+$("#prs").innerHTML=PROMISES.map((t,i)=>`<button class="pr" aria-label="Promise ${i+1}"><span class="cpi"><span class="prf"><span><b>${i+1}</b><small>tap to open</small></span></span><span class="prb"><span></span></span></span></button>`).join("");
+document.querySelectorAll(".pr").forEach((c,i)=>{c.querySelector(".prb span").textContent=PROMISES[i];c.addEventListener("click",()=>{c.classList.toggle("flip");if(c.classList.contains("flip")){const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,22,.5)}})});
+const LOCKTIPS=["Not yet, Janu. Patience 😌","Still locked. Nice try though.","No peeking, Mrs. Hassan-to-be!","13 December. Pinky promise it's worth it."];let lt=0;
+$("#lockBtn").addEventListener("click",()=>{if(annivOpen()){openAnniv();return}const l=$("#lockBtn");l.classList.remove("shake");void l.offsetWidth;l.classList.add("shake");$("#atip").textContent=LOCKTIPS[lt++%LOCKTIPS.length]});
+function tickAnniv(){if(annivOpen())return;const d=ANNIV-Date.now(),p=v=>String(v).padStart(2,"0");$("#acount").innerHTML=[[d/864e5|0,"days"],[d/36e5%24|0,"hours"],[d/6e4%60|0,"minutes"],[d/1e3%60|0,"seconds"]].map(([v,l])=>`<div>${p(v)}<small>${l}</small></div>`).join("")}
+tickAnniv();
+function loadAvid(){const v=$("#avid");if(!v.getAttribute("src")){v.src=v.dataset.src;v.preload="metadata"}}
+function openAnniv(){if(anvShown)return;anvShown=true;loadAvid();anv.classList.add("opening");const r=$("#lockBtn").getBoundingClientRect();setTimeout(()=>{burst(r.left+r.width/2,r.top+r.height/2,140,1.2);fireworks(4)},700);setTimeout(()=>{anv.classList.remove("opening");anv.classList.add("open")},1800)}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&annivOpen())openAnniv()}),{threshold:.35}).observe(anv);
+function showAnnivTakeover(){$("#mk").textContent="It's 13 December";$("#mh").textContent="Happy 8th Anniversary, Meri Jaan";$("#midnight p").textContent="Eight years of us. Your anniversary surprise just unlocked.";$("#mgo").textContent="Open it ♥";$("#midnight").dataset.mode="anniv";$("#midnight").classList.add("on");fireworks(10);rain(200)}
+setInterval(()=>{tickAnniv();if(!annivWas&&annivOpen()){annivWas=true;y8();if(document.body.classList.contains("in"))showAnnivTakeover()}},1000);
+const avid=$("#avid");let aresume=false;
+avid.addEventListener("play",()=>{aresume=!au.paused;au.pause();mus.classList.remove("on")});
+avid.addEventListener("pause",()=>{if(aresume){au.play().catch(()=>{});mus.classList.add("on");aresume=false}});
 
 /* ---------- hero fallback grid ---------- */
 $("#fallback").innerHTML=[13,4,20,9,16,24,26,21].map(i=>`<img src="md/${P[i][0]}" alt="" style="object-position:${pos(P[i])}">`).join("");
