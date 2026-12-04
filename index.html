@@ -24,7 +24,6 @@ body.locked{overflow:hidden;height:100vh}
 button{font:500 16px Jost,system-ui,sans-serif;cursor:pointer;color:inherit}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 img{display:block;max-width:100%}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -418,7 +417,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 <!-- ============ LETTER: ENVELOPE ============ -->
 <style>
 #letter{text-align:center}
-.env{position:relative;width:min(460px,88vw);aspect-ratio:1.55;margin:60px auto 0;cursor:pointer;perspective:1400px}
+.env{position:relative;width:min(460px,88vw);aspect-ratio:1.55;margin:clamp(150px,26vw,210px) auto 0;cursor:pointer;perspective:1400px}
 .env .back,.env .front,.env .flap{position:absolute;inset:0;border-radius:10px}
 .env .back{background:#d98ea3;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .env .paper{overflow:hidden;position:absolute;left:6%;right:6%;top:6%;height:88%;background:var(--paper);border-radius:6px;color:#5a1236;padding:18px;text-align:left;font-size:18px;transition:transform 1s .7s cubic-bezier(.3,.8,.3,1);z-index:2}
@@ -429,14 +428,16 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 .env:hover .seal{transform:scale(1.08)}
 .env.open .seal{transform:scale(0);opacity:0}
 .env.open .flap{transform:rotateX(180deg);z-index:1}
-.env.open .paper{transform:translateY(-58%)}
+.env.open .paper{transform:translateY(-52%)}
 .tap{margin-top:22px;font:14px Jost,sans-serif;color:var(--soft)}
 #reader{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:16px;background:rgba(10,2,6,.78);backdrop-filter:blur(6px)}
 #reader.on{display:grid}
 .sheet{position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;background:var(--paper) radial-gradient(circle at 100% 0,rgba(255,92,138,.08),transparent 40%);color:#4a0f2c;border-radius:10px;padding:clamp(26px,5vw,54px);text-align:left;box-shadow:0 40px 100px rgba(0,0,0,.6);animation:unfold .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes unfold{from{transform:perspective(1000px) rotateX(-70deg) translateY(80px);opacity:0}}
 .sheet h3{margin:0 0 .3em;font-size:52px;color:#c2185b}
-.sheet p{margin:0 0 1em;font-size:21px;line-height:1.65;opacity:0;animation:fade 1s forwards}
+.sheet p{margin:0 0 1em;font-size:21px;line-height:1.65}
+.sheet.anim p{animation:inup 1s both}
+@keyframes inup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .sheet .sign{text-align:right;font-family:"Great Vibes",cursive;font-size:38px;color:#c2185b}
 .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(194,24,91,.1);color:#c2185b;font-size:22px}
 </style>
@@ -527,7 +528,7 @@ const $=s=>document.querySelector(s);
 /* birthday: 5 December 2004, Pakistan time (UTC+5) */
 function bday(){const now=Date.now(),y=new Date(now+5*36e5).getUTCFullYear(),start=Date.UTC(y,11,5,-5),end=start+864e5;return{now,start,end,age:y-2004,before:now<start,today:now>=start&&now<end}}
 const ord=n=>(n%100>10&&n%100<14)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th");
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce=false;
 
 /* ---------- FX canvas: hearts + confetti ---------- */
 const fx=$("#fx"),fc=fx.getContext("2d");let parts=[],fxOn=false;
@@ -655,7 +656,7 @@ let outN=0;document.querySelectorAll(".cd").forEach(c=>c.addEventListener("click
 
 /* ---------- envelope + letter ---------- */
 const env=$("#env");
-function openEnv(){if(env.classList.contains("open")){$("#reader").classList.add("on");return}env.classList.add("open");const r=env.getBoundingClientRect();setTimeout(()=>burst(r.left+r.width/2,r.top+r.height*.4,60,.8),600);setTimeout(()=>{$("#reader").classList.add("on");document.querySelectorAll("#ltext p,.sheet .sign").forEach((p,i)=>p.style.animationDelay=Math.min(.4+i*.55,3.2)+"s")},1900)}
+function openEnv(){if(env.classList.contains("open")){$("#reader").classList.add("on");return}env.classList.add("open");const r=env.getBoundingClientRect();setTimeout(()=>burst(r.left+r.width/2,r.top+r.height*.4,60,.8),600);setTimeout(()=>{$("#sheet").classList.add("anim");$("#sheet").scrollTop=0;$("#reader").classList.add("on");document.querySelectorAll("#ltext p,.sheet .sign").forEach((p,i)=>p.style.animationDelay=Math.min(.4+i*.55,3.2)+"s")},1900)}
 env.addEventListener("click",openEnv);env.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv()}});
 $("#rx").onclick=()=>$("#reader").classList.remove("on");
 $("#reader").addEventListener("click",e=>{if(e.target.id==="reader")$("#reader").classList.remove("on")});
@@ -779,7 +780,7 @@ cv.addEventListener("pointerleave",()=>mouse.set(9,9));
 const clock=new THREE.Clock();let started=false,st=0;
 function go(){started=true;st=clock.getElapsedTime()}
 window.__hero=go;if(window.__heroWanted)go();
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce=false;
 let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(home);
 renderer.setAnimationLoop(()=>{if(!visible)return;const t=clock.getElapsedTime();
   if(!down){dragRot+=dragVel;dragVel*=.94}
