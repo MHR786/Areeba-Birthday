@@ -34,7 +34,7 @@ img{display:block;max-width:100%}
 #loader.gone{opacity:0;visibility:hidden}
 #loader canvas{position:absolute;inset:0;width:100%;height:100%}
 .ld{position:relative;text-align:center;margin-top:46vh;padding:0 20px}
-.ld h1{margin:0;font-size:clamp(46px,9vw,92px);color:var(--ink);text-shadow:0 0 28px rgba(255,92,138,.55);clip-path:inset(0 100% 0 0);animation:write 2.6s .3s cubic-bezier(.6,.1,.3,1) forwards}
+.ld h1{margin:0;text-wrap:balance;font-size:clamp(46px,9vw,92px);color:var(--ink);text-shadow:0 0 28px rgba(255,92,138,.55);clip-path:inset(0 100% 0 0);animation:write 2.6s .3s cubic-bezier(.6,.1,.3,1) forwards}
 .ld p{margin:.2em 0 0;color:var(--gold);font-size:clamp(20px,3.4vw,28px);font-style:italic;opacity:0;animation:fade 1s 2.2s forwards}
 .bar{width:min(280px,64vw);height:3px;margin:26px auto 8px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:3px}
@@ -68,12 +68,12 @@ img{display:block;max-width:100%}
 .yes{background:linear-gradient(135deg,var(--rose),#ff3d6e);color:#fff;box-shadow:0 10px 30px rgba(255,61,110,.45);position:relative;z-index:2}
 .yes:hover{filter:brightness(1.08)}
 .no{background:transparent;border:1.5px solid rgba(255,209,220,.5);color:var(--soft)}
-.no.flee{position:fixed;z-index:95}
+.no.flee{position:fixed;z-index:96}
 #gdone{position:absolute;inset:0;display:none;place-items:center;text-align:center;border-radius:28px;background:radial-gradient(circle,#5a1638,#2a0b1b);padding:20px}
 #gdone.on{display:grid;animation:fade .6s forwards}
 #gdone h2{margin:0;font-size:clamp(52px,12vw,80px);color:var(--gold)}
 #gdone p{margin:.3em 0 0;font-size:24px}
-#cheek{position:fixed;inset:0;z-index:96;display:none;place-items:center;background:rgba(10,2,6,.7);padding:20px}
+#cheek{position:fixed;inset:0;z-index:98;display:none;place-items:center;background:rgba(10,2,6,.7);padding:20px}
 #cheek.on{display:grid}
 .ccard{width:min(360px,100%);text-align:center;background:var(--paper);color:#3a0c22;border-radius:22px;padding:18px 18px 22px;transform:rotate(-2deg);box-shadow:0 30px 70px rgba(0,0,0,.5);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 .ccard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:55% 45%;border-radius:12px}
@@ -106,10 +106,11 @@ img{display:block;max-width:100%}
 <!-- ============ AMBIENT + FX CANVASES, NAV, MUSIC ============ -->
 <style>
 #amb,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#amb{z-index:0}#fx{z-index:80}
+#amb{z-index:0}#fx{z-index:95}
 #site{position:relative;z-index:1;overflow-x:clip}
-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:center;gap:4px;padding:10px 12px;background:linear-gradient(rgba(26,7,16,.85),rgba(26,7,16,0));overflow-x:auto;scrollbar-width:none;opacity:0;transition:opacity .8s}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:safe center;gap:4px;padding:10px 12px;background:linear-gradient(rgba(26,7,16,.85),rgba(26,7,16,0));overflow-x:auto;scrollbar-width:none;opacity:0;transition:opacity .8s}
 body.in nav{opacity:1}
+nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
 nav a{flex:none;color:var(--soft);text-decoration:none;font:500 14px Jost,sans-serif;padding:10px 12px;border-radius:999px}
 nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 #mus{position:fixed;right:18px;bottom:18px;z-index:45;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,209,220,.35);background:rgba(42,11,27,.8);backdrop-filter:blur(6px);display:none;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
@@ -269,7 +270,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 <section class="band" id="us" style="background:linear-gradient(#1a0710,#2a0b1b 50%,#1a0710)">
   <div class="wrap">
     <h2 class="h script reveal">Hassan &amp; Areeba</h2>
-    <p class="sub reveal">More than eight years of us, still my favourite place in the whole world is right next to you. These ones move, just like you move me.</p>
+    <p class="sub reveal">Eight years and more, and my favourite place in the whole world is still right next to you. These ones move, just like you move me.</p>
     <div class="pols" id="pols"></div>
   </div>
 </section>
@@ -322,7 +323,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 #skycv{position:absolute;inset:0;width:100%;height:100%}
 .skytxt{position:absolute;left:0;right:0;top:9%;text-align:center;padding:0 18px;pointer-events:none}
 .skytxt h2{margin:0;font-size:clamp(44px,6.5vw,72px);color:#fff;text-shadow:0 0 30px rgba(255,92,138,.5)}
-.skytxt p{margin:.3em auto 0;max-width:30em;color:var(--soft);font-style:italic}
+.skytxt p{text-shadow:0 1px 10px #000,0 0 3px #000;margin:.3em auto 0;max-width:30em;color:var(--soft);font-style:italic}
 #wishline{position:absolute;left:0;right:0;bottom:9%;text-align:center;padding:0 20px;font-size:clamp(24px,3.2vw,34px);color:var(--gold);pointer-events:none;transition:opacity .6s;text-wrap:balance}
 </style>
 <section id="sky" aria-label="A night sky with a star for every day together">
@@ -336,6 +337,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 .film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
 .phone{justify-self:center;width:min(330px,80vw);aspect-ratio:9/16;border-radius:42px;padding:12px;background:#0b0306;box-shadow:0 0 0 2px #3a1426,0 40px 90px rgba(0,0,0,.6),0 0 80px rgba(255,92,138,.25);transform:perspective(1200px) rotateY(-12deg) rotateX(4deg);transition:transform .8s}
 .phone:hover{transform:none}
+@media(hover:none){.phone{transform:none}}
 .phone video{width:100%;height:100%;object-fit:cover;border-radius:32px;background:#000}
 .film h2{text-align:left}
 .film p{color:var(--soft);font-size:22px;max-width:24em}
@@ -366,7 +368,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 .cpf .script{font-size:42px;line-height:1}
 .cpf small{display:block;font:13px Jost,sans-serif;opacity:.85;margin-top:6px}
 .cpb{transform:rotateY(180deg);background:var(--paper);color:#5a1236}
-.cpt{display:block;font-size:22px;line-height:1.3}
+.cpt{display:block;font:400 23px/1.3 "Cormorant Garamond",Georgia,serif}
 .cpb small{display:block;margin-top:10px;font:13px Jost,sans-serif;color:#c2185b}
 </style>
 <section class="band" id="coupons">
@@ -430,7 +432,7 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 .env.open .flap{transform:rotateX(180deg);z-index:1}
 .env.open .paper{transform:translateY(-52%)}
 .tap{margin-top:22px;font:14px Jost,sans-serif;color:var(--soft)}
-#reader{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:16px;background:rgba(10,2,6,.78);backdrop-filter:blur(6px)}
+#reader{position:fixed;inset:0;z-index:97;display:none;place-items:center;padding:16px;background:rgba(10,2,6,.78);backdrop-filter:blur(6px)}
 #reader.on{display:grid}
 .sheet{position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;background:var(--paper) radial-gradient(circle at 100% 0,rgba(255,92,138,.08),transparent 40%);color:#4a0f2c;border-radius:10px;padding:clamp(26px,5vw,54px);text-align:left;box-shadow:0 40px 100px rgba(0,0,0,.6);animation:unfold .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes unfold{from{transform:perspective(1000px) rotateX(-70deg) translateY(80px);opacity:0}}
@@ -467,9 +469,9 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
       <p>And what a road it has been, Areeba. We have laughed until our stomachs hurt and cried until our eyes were swollen. We have fought over the silliest things and made up over even sillier ones. There were days I didn't understand you, and days you had every reason to give up on me. There were seasons when it felt like the whole world was standing between us. We have been through so much, more than most people ever have to go through to stay together.</p>
       <p>But we stayed. Through every up and every down, through every storm, you held my hand a little tighter instead of letting it go. Do you know how rare that is? Do you know how lucky that makes me?</p>
       <p>You are my habit and my home. You are the first person I want to tell when something good happens, and the only person I want to hold when something goes wrong. You are my best friend, my peace on loud days and my laughter on quiet ones. You are the reason I work harder, dream bigger, and try every single day to become a better man. Meri Dunia, I don't call you that because it sounds romantic. You really are my world. Every version of my future that I imagine has you right in the middle of it.</p>
-      <p>I love the way you check the mirror before every photo, as if you are not already the most beautiful girl in it. I love your silly faces, your dramatic sighs, your red lipstick and your messy hair days, and the way you manage to be angry and adorable at exactly the same time. I love that after eight years, you still make my heart do that same stupid thing it did at the very beginning.</p>
+      <p>I love the way you check the mirror before every photo, as if you are not already the most beautiful girl in it. I love your silly faces, your dramatic sighs, your red lipstick and your messy hair days, and the way you manage to be angry and adorable at exactly the same time. I love that after eight years, you still make my heart do that same silly little flip it did at the very beginning.</p>
       <p>I know I am not perfect. I know I have hurt you sometimes, and that there were moments I should have been softer, more patient, more present. Thank you for forgiving me, for believing in me, and for loving me even when I made it hard. I promise to spend the rest of my life making it easy.</p>
-      <p>Soon, In shaa Allah, you won't just be my girlfriend. You will be my wife. I will get to wake up next to you, argue with you about what to eat, hold your hand at every family gathering, and light the candles on every one of your birthdays, until we are old and grey and still teasing each other. That is the only future I want.</p>
+      <p>Soon, In shaa Allah, you won't just be my girlfriend. You will be my wife. I will get to start every morning with you, argue with you about what to eat, hold your hand at every family gathering, and light the candles on every one of your birthdays, until we are old and grey and still teasing each other. That is the only future I want.</p>
       <p>So today, on your 22nd birthday, I want you to know this: you are loved. Deeply, completely, endlessly. Not just today, but on the ordinary days too, the tired days and the difficult days. Whatever life brings next, you will never face it alone. I am yours, and I will always choose you. Today, tomorrow, and every day after.</p>
       <p>Happy birthday, Meri Jaan. My love, my Meri Dunia, my everything.</p>
     </div>
@@ -506,7 +508,7 @@ footer p{color:var(--soft);margin:.4em 0 1.6em}
 
 <!-- ============ LIGHTBOX ============ -->
 <style>
-#lb{position:fixed;inset:0;z-index:75;display:none;place-items:center;background:rgba(10,2,6,.92)}
+#lb{position:fixed;inset:0;z-index:97;display:none;place-items:center;background:rgba(10,2,6,.92)}
 #lb.on{display:grid}
 #lb img{max-width:92vw;max-height:86vh;border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,.7);animation:pop .4s ease-out}
 #lb .x{background:rgba(255,255,255,.12);color:#fff}
@@ -720,7 +722,7 @@ function skyTick(t){if(!skyOn)return;sx.clearRect(0,0,SW,SH);for(const s of star
   sx.globalAlpha=1;requestAnimationFrame(skyTick)}
 
 /* ---------- love coupons ---------- */
-const COUPONS=[["One long drive","Your playlist only. I won't touch the aux, promise."],["Breakfast in bed","Made by me. It might be burnt, but it will be made with love."],["One argument, auto-win","Use it anytime. You win, no discussion."],["A day of yes","A whole day where you choose everything and I say yes."],["Unlimited hugs","No questions asked, no limit, no expiry."],["One surprise date","Planned completely by me. All you have to do is show up looking cute."]];
+const COUPONS=[["One long drive","Your playlist only. I won't touch the aux, promise."],["Your favourite breakfast","Made by me. It might be a little burnt, but it will be made with love."],["One argument, auto-win","Use it anytime. You win, no discussion."],["A day of yes","A whole day where you choose everything and I say yes."],["Unlimited hugs","No questions asked, no limit, no expiry."],["One surprise date","Planned completely by me. All you have to do is show up looking cute."]];
 $("#cps").innerHTML=COUPONS.map(([t,d],i)=>`<button class="cp reveal" aria-label="Love coupon: ${t}"><span class="cpi"><span class="cpf"><span><b>Love coupon · No. ${i+1}</b><span class="script">${t}</span><small>tap to reveal</small></span></span><span class="cpb"><span><span class="cpt">${d}</span><small>Valid forever · signed, Hassan</small></span></span></span></button>`).join("");
 document.querySelectorAll(".cp").forEach(c=>{io.observe(c);c.addEventListener("click",()=>{c.classList.toggle("flip");if(c.classList.contains("flip")){const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,22,.5)}})});
 
@@ -745,7 +747,7 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x1a0710,14,30);
 const cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(0,0,17);
 const group=new THREE.Group();scene.add(group);
-const HERO=[5,13,20,9,16,22,4,24,26,11,2,21,17,28,3,25,15,19];
+let swayK=.28;const HERO=[5,13,20,9,16,22,4,24,26,11,2,21,17,28,3,25,15,19];
 const N=HERO.length,cards=[];
 function cardTex(img,p){const c=document.createElement("canvas"),w=384,h=512,b=14,r=22;c.width=w;c.height=h;const x=c.getContext("2d");
   const rr=(X,Y,W,H,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()};
@@ -769,7 +771,7 @@ const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.32,map:heartSprite
 // interaction
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(9,9);let tx=0,ty=0,hovered=null,down=null,dragRot=0,dragVel=0;
 function resize(){const w=home.clientWidth,h=home.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const vh=2*17*Math.tan(Math.PI/8),vw=vh*cam.aspect,port=cam.aspect<.85;
-  const sx=Math.min(.6,vw*.46/16),sy=port?Math.min(.3,vh*.27/15):.42,oy=port?vh*.2:.5,cs=port?Math.max(.62,Math.min(.85,sx*1.7)):Math.min(1,sx*2);
+  const sx=port?vw*.36/16:Math.min(.52,vw*.38/16),sy=port?Math.min(.3,vh*.28/15):.42,oy=port?vh*.19:.5,cs=port?.56:Math.min(1,sx*2);swayK=port?.12:.28;
   home.classList.toggle("port",port);
   cards.forEach(m=>{const u=m.userData;u.home.set(u.hx*sx,u.hy*sy+oy,u.hz);u.cs=cs})}
 resize();addEventListener("resize",resize);
@@ -784,7 +786,7 @@ const reduce=false;
 let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(home);
 renderer.setAnimationLoop(()=>{if(!visible)return;const t=clock.getElapsedTime();
   if(!down){dragRot+=dragVel;dragVel*=.94}
-  group.rotation.y+=((reduce?0:Math.sin(t*.25)*.28)+dragRot+tx-group.rotation.y)*.05;
+  group.rotation.y+=((reduce?0:Math.sin(t*.25)*swayK)+dragRot+tx-group.rotation.y)*.05;
   group.rotation.x+=(-ty-group.rotation.x)*.05;
   ray.setFromCamera(mouse,cam);const hit=ray.intersectObjects(cards)[0];hovered=hit?hit.object:null;cv.style.cursor=hovered?"pointer":"grab";
   cards.forEach((m,i)=>{const u=m.userData;if(started){const k=Math.min(1,Math.max(0,(t-st-i*.08)/1.6)),e=1-Math.pow(1-k,3);
