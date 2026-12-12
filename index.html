@@ -497,6 +497,15 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 .acount{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .acount div{min-width:72px;padding:10px 6px;border-radius:14px;background:rgba(243,201,139,.08);border:1px solid rgba(243,201,139,.25);font:500 28px/1.1 Jost,sans-serif;color:#fff}
 .acount small{display:block;font-size:11px;color:var(--soft);font-weight:400}
+.aq{margin:34px auto 0;max-width:460px;padding:24px 20px 18px;border-radius:24px;background:rgba(255,241,244,.06);border:1px solid rgba(243,201,139,.25)}
+.aqh{font:500 14px Jost,sans-serif;color:var(--gold)}
+.aqq{display:block;margin:6px 0 14px;font-size:clamp(32px,6vw,42px);color:#fff;line-height:1.1}
+.aqrow{display:flex;gap:10px}
+.aqrow input{flex:1;min-width:0;min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,209,220,.35);background:rgba(0,0,0,.25);color:#fff;font:16px Jost,sans-serif}
+.aqrow input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.aqrow .yes{padding:12px 24px}
+.aq.bad{animation:shake .45s}
+.aqn{margin-top:12px;min-height:44px;border:0;background:none;color:var(--soft);font:14px Jost,sans-serif;text-decoration:underline;text-underline-offset:3px}
 .aopen{display:none}
 #anniv.open .alock{display:none}
 #anniv.open .aopen{display:block;animation:inup 1.2s both}
@@ -531,8 +540,15 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
     <div class="alock reveal" id="alock">
       <button class="lock" id="lockBtn" aria-label="Locked until 13 December"><span class="sh"></span><span class="bd"></span></button>
       <div class="atip" id="atip"></div>
-      <p class="t">This one is locked until <b>13 December</b>, the day we turn eight. Come back then, Meri Jaan. It's worth the wait.</p>
+      <p class="t">This one unlocks by itself on <b>13 December</b>, the day we turn eight. It's worth the wait, Meri Jaan.</p>
       <div class="acount" id="acount"></div>
+      <form class="aq" id="aq" autocomplete="off">
+        <div class="aqh">Can't wait? Answer one question and it's yours.</div>
+        <label for="aqi" class="aqq script" id="aqq">When did our story begin?</label>
+        <div class="aqrow"><input id="aqi" type="text" inputmode="text" placeholder="Your answer, Janu" aria-label="Your answer"><button class="yes" type="submit">Open</button></div>
+        <button type="button" class="aqn" id="aqn">Try another question</button>
+        <div class="atip" id="aqmsg" aria-live="polite"></div>
+      </form>
     </div>
     <div class="aopen" id="aopen">
       <div class="adates">13.12.2018 → 13.12.2026</div>
@@ -838,7 +854,7 @@ const PROMISES=["I promise to choose you, every single day.","I promise to liste
 $("#prs").innerHTML=PROMISES.map((t,i)=>`<button class="pr" aria-label="Promise ${i+1}"><span class="cpi"><span class="prf"><span><b>${i+1}</b><small>tap to open</small></span></span><span class="prb"><span></span></span></span></button>`).join("");
 document.querySelectorAll(".pr").forEach((c,i)=>{c.querySelector(".prb span").textContent=PROMISES[i];c.addEventListener("click",()=>{c.classList.toggle("flip");if(c.classList.contains("flip")){const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,22,.5)}})});
 const LOCKTIPS=["Not yet, Janu. Patience 😌","Still locked. Nice try though.","No peeking, Mrs. Hassan-to-be!","13 December. Pinky promise it's worth it."];let lt=0;
-$("#lockBtn").addEventListener("click",()=>{if(annivOpen()){openAnniv();return}const l=$("#lockBtn");l.classList.remove("shake");void l.offsetWidth;l.classList.add("shake");$("#atip").textContent=LOCKTIPS[lt++%LOCKTIPS.length]});
+$("#lockBtn").addEventListener("click",()=>{if(annivOpen()||anvShown){openAnniv();return}const l=$("#lockBtn");l.classList.remove("shake");void l.offsetWidth;l.classList.add("shake");$("#atip").textContent=LOCKTIPS[lt++%LOCKTIPS.length]});
 function tickAnniv(){if(annivOpen())return;const d=ANNIV-Date.now(),p=v=>String(v).padStart(2,"0");$("#acount").innerHTML=[[d/864e5|0,"days"],[d/36e5%24|0,"hours"],[d/6e4%60|0,"minutes"],[d/1e3%60|0,"seconds"]].map(([v,l])=>`<div>${p(v)}<small>${l}</small></div>`).join("")}
 tickAnniv();
 function loadAvid(){const v=$("#avid");if(!v.getAttribute("src")){v.src=v.dataset.src;v.preload="metadata"}}
@@ -850,6 +866,20 @@ const avid=$("#avid");let aresume=false;
 avid.addEventListener("play",()=>{aresume=!au.paused;au.pause();mus.classList.remove("on")});
 avid.addEventListener("pause",()=>{if(aresume){au.play().catch(()=>{});mus.classList.add("on");aresume=false}});
 
+
+
+/* ---------- early unlock: answer one question, or Hassan's PIN ---------- */
+const QS=[
+ {q:"When did our story begin?",ok:v=>{if(/^(13122018|131218)$/.test(v.replace(/\D/g,"")))return true;const t=v.replace(/december|dec/g," 12 ").replace(/[^0-9]+/g," ").trim().split(" ");return t.includes("13")&&t.includes("12")&&t.every(x=>["13","12","2018","18"].includes(x))}},
+ {q:"What do I call you when I'm being cute?",ok:v=>/(^|\s)(meri\s*)?(jaan|janu|jaanu|jan|dunia|duniya)(\s|$)/.test(v)},
+ {q:"How many years of us are we celebrating?",ok:v=>/(^|\D)8(\D|$)|eight|aath/.test(v)}];
+const EARLY_PIN="6736";let qi=0,qbad=0;
+const BADS=["Hmm, not quite. Try again, Janu 😏","Close, but no. Think harder!","Wrong! Hassan is heartbroken 💔","Nope. Want to try another question?"];
+function showQ(){$("#aqq").textContent=QS[qi].q;$("#aqi").value="";$("#aqmsg").textContent=""}
+$("#aqn").addEventListener("click",()=>{qi=(qi+1)%QS.length;showQ()});
+$("#aq").addEventListener("submit",e=>{e.preventDefault();const v=$("#aqi").value.toLowerCase().trim().replace(/\s+/g," ");if(!v)return;
+  if(v.replace(/\s/g,"")===EARLY_PIN||QS[qi].ok(v)){$("#aqmsg").textContent="Correct! Opening it for you… 💖";$("#aqi").blur();$("#aq").querySelectorAll("input,button").forEach(x=>x.disabled=true);setTimeout(openAnniv,700);return}
+  const f=$("#aq");f.classList.remove("bad");void f.offsetWidth;f.classList.add("bad");$("#aqmsg").textContent=BADS[qbad++%BADS.length]});
 
 /* ---------- anniversary letter (second envelope) ---------- */
 const env2=$("#env2");
