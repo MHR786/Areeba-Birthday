@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight Years of Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet, golden, grown-up love letter for eight years together
+   IDEA: a midnight anniversary: a locked keepsake that opens into a night of gold, roses and lanterns
+   PICTURE: their photos flowing around an infinity sign that turns into an 8
+   COLOUR and TYPE: near-black plum, champagne gold, rose accent; Great Vibes + Cormorant Garamond + Jost
+   LAYOUT: lock gate, 3D hero, live time together, film, us in motion, promise deck, rose garden, letter, lanterns, finale */
+:root{color-scheme:dark;--bg:#0f0509;--bg2:#1d0913;--ink:#fff4ec;--soft:#ecccd3;--gold:#f3c98b;--gold2:#ffe3b0;--rose:#ff5c8a;--paper:#fff8f1}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 "Cormorant Garamond",Georgia,serif}
+body.locked{overflow:hidden;height:100vh}
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05}
+button{font:500 16px Jost,system-ui,sans-serif;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.band{position:relative;padding:clamp(70px,10vw,130px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.h{margin:0 0 .15em;font-size:clamp(52px,8vw,92px);color:var(--ink);text-align:center;text-wrap:balance}
+.k{font:500 14px Jost,sans-serif;color:var(--gold);text-align:center;letter-spacing:.02em}
+.sub{margin:0 auto 2em;max-width:34em;text-align:center;color:var(--soft);font-style:italic;font-size:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 30px;border-radius:999px;border:0;background:linear-gradient(135deg,#f7d79f,#d59a4c);color:#3a1606;font:600 16px Jost,sans-serif;text-decoration:none;box-shadow:0 12px 34px rgba(243,201,139,.3)}
+.btn.ghost{background:transparent;border:1px solid rgba(243,201,139,.5);color:var(--gold);box-shadow:none}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.seen{opacity:1;transform:none}
+[hidden]{display:none!important}
+@keyframes fade{to{opacity:1}}
+@keyframes inup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shake{20%,60%{transform:rotate(-8deg)}40%,80%{transform:rotate(8deg)}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ============ LOCK GATE ============ -->
+<style>
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:auto;padding:30px 18px;background:radial-gradient(ellipse at 50% 35%,#3b1024,#0f0509 70%);transition:opacity 1.1s,visibility 1.1s}
+#gate.gone{opacity:0;visibility:hidden}
+#gdust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.gin{position:relative;text-align:center;width:min(520px,100%)}
+.gin h1{margin:.1em 0 .2em;font-size:clamp(54px,12vw,96px);color:var(--ink);text-shadow:0 0 40px rgba(243,201,139,.35)}
+.lock{position:relative;width:150px;height:192px;margin:6px auto 10px;border:0;padding:0;background:none;display:block}
+.lock .sh{position:absolute;left:28px;top:0;width:94px;height:110px;border:17px solid #e9bd7a;border-bottom:0;border-radius:52px 52px 0 0;transform-origin:85% 100%;transition:transform .9s cubic-bezier(.3,1.6,.5,1);box-shadow:inset 0 4px 6px rgba(255,255,255,.35)}
+.lock .bd{position:absolute;left:0;bottom:0;width:150px;height:116px;border-radius:24px;background:linear-gradient(145deg,#ffe3b0,#d59a4c 65%,#a46c2a);box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.55),0 0 90px rgba(243,201,139,.3)}
+.lock .bd b{position:absolute;inset:0;display:grid;place-items:center;font:400 64px/1 "Great Vibes",cursive;color:#5a2a10;padding-top:6px}
+.lock.ready{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 26px rgba(255,227,176,.85))}}
+.lock.shake{animation:shake .5s}
+.lock.open .sh{transform:translateY(-36px) rotate(30deg)}
+#gate.opening .gin{animation:gout 1s .7s forwards}
+@keyframes gout{to{opacity:0;transform:scale(1.25);filter:blur(8px)}}
+#gmsg{margin:4px auto 0;max-width:26em;color:var(--soft);font-style:italic;font-size:21px}
+.gtip{min-height:1.5em;font:500 15px Jost,sans-serif;color:var(--gold)}
+.count{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.count div{min-width:70px;padding:10px 6px;border-radius:14px;background:rgba(243,201,139,.08);border:1px solid rgba(243,201,139,.28);font:500 28px/1.1 Jost,sans-serif;color:#fff}
+.count small{display:block;font-size:11px;color:var(--soft);font-weight:400}
+.q{margin:26px auto 0;padding:22px 18px 16px;border-radius:24px;background:rgba(255,241,244,.06);border:1px solid rgba(243,201,139,.25)}
+.qh{font:500 14px Jost,sans-serif;color:var(--gold)}
+.qq{display:block;margin:6px 0 14px;font-size:clamp(32px,7vw,42px);color:#fff}
+.qrow{display:flex;gap:10px}
+.qrow input{flex:1;min-width:0;min-height:50px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,209,220,.35);background:rgba(0,0,0,.3);color:#fff;font:16px Jost,sans-serif}
+.q.bad{animation:shake .45s}
+.qn{margin-top:10px;min-height:44px;border:0;background:none;color:var(--soft);font:14px Jost,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.backl{display:inline-block;margin-top:22px;color:var(--soft);font:14px Jost,sans-serif}
+#flash{position:fixed;inset:0;z-index:101;background:radial-gradient(circle,#fff6e3,rgba(255,227,176,0) 70%);opacity:0;pointer-events:none}
+#flash.on{animation:flash 1.4s ease-out}
+@keyframes flash{15%{opacity:.95}100%{opacity:0}}
+</style>
+<div id="gate" role="dialog" aria-label="Our 8th anniversary, locked">
+  <canvas id="gdust"></canvas>
+  <div class="gin">
+    <div class="k">13 · 12 · 2018 &nbsp;→&nbsp; 13 · 12 · 2026</div>
+    <h1 class="script">Our 8th Anniversary</h1>
+    <button class="lock" id="lock" aria-label="The lock"><span class="sh"></span><span class="bd"><b>8</b></span></button>
+    <div class="gtip" id="gtip" aria-live="polite"></div>
+    <p id="gmsg"></p>
+    <div class="count" id="gcount"></div>
+    <form class="q" id="q" autocomplete="off">
+      <div class="qh">Can't wait? Answer one question and it's yours.</div>
+      <label for="qi" class="qq script" id="qq">When did our story begin?</label>
+      <div class="qrow"><input id="qi" type="text" placeholder="Your answer, Janu" aria-label="Your answer"><button class="btn" type="submit">Open</button></div>
+      <button type="button" class="qn" id="qn">Try another question</button>
+      <div class="gtip" id="qmsg" aria-live="polite"></div>
+    </form>
+    <a class="backl" href="./">← back to your birthday site</a>
+  </div>
+</div>
+<div id="flash"></div>
+
+<!-- ============ FX, MUSIC ============ -->
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
+#mus{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;border:1px solid rgba(243,201,139,.4);background:rgba(29,9,19,.85);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.eq{display:flex;gap:3px;align-items:flex-end;height:20px}
+.eq i{width:4px;height:6px;background:var(--gold);border-radius:2px}
+#mus.on .eq i{animation:eq .9s ease-in-out infinite}#mus.on .eq i:nth-child(2){animation-delay:-.3s}#mus.on .eq i:nth-child(3){animation-delay:-.6s}#mus.on .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:5px}50%{height:20px}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:4px;padding:10px 12px;overflow-x:auto;scrollbar-width:none;justify-content:safe center;background:linear-gradient(rgba(15,5,9,.9),rgba(15,5,9,0))}
+nav a{flex:none;color:var(--soft);text-decoration:none;font:500 14px Jost,sans-serif;padding:10px 12px;border-radius:999px}
+nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
+nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+</style>
+<canvas id="fx"></canvas>
+<button id="mus" aria-label="Play or pause music"><span class="eq"><i></i><i></i><i></i><i></i></span></button>
+<audio id="audio" src="audio/dhun.mp3" loop preload="auto"></audio>
+<nav aria-label="Sections"><a href="#hero">Us</a><a href="#time">Our time</a><a href="#film">Film</a><a href="#motion">In motion</a><a href="#promises">Promises</a><a href="#garden">Roses</a><a href="#letter">Letter</a><a href="#lanterns">Lanterns</a><a href="./">Birthday site</a></nav>
+
+<main>
+<!-- ============ HERO: 8 / INFINITY ============ -->
+<style>
+#hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#3b1024 0%,#1d0913 45%,#0f0509 80%)}
+#h3d{position:absolute;inset:0;width:100%;height:100%}
+.htx{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,90px);text-align:center;padding:0 18px;pointer-events:none}
+.htx h1{margin:0;font-size:clamp(64px,12vw,140px);color:#fff;text-shadow:0 0 50px rgba(243,201,139,.45);opacity:0;transform:translateY(20px);transition:1.6s .4s}
+.htx p{margin:.1em 0 0;color:var(--gold2);font-style:italic;font-size:clamp(20px,2.6vw,28px);opacity:0;transition:1.4s 1.3s}
+body.in .htx h1,body.in .htx p{opacity:1;transform:none}
+.htx::before{content:"";position:absolute;inset:-40% 5%;background:radial-gradient(closest-side,rgba(15,5,9,.8),transparent);z-index:-1}
+</style>
+<section id="hero">
+  <canvas id="h3d" aria-label="Photos of Hassan and Areeba flowing around an infinity sign that turns into an 8"></canvas>
+  <div class="htx"><div class="k">13 December</div><h1 class="script">Eight years of us</h1><p>Eight, or infinity, depending on how you look at it.</p></div>
+</section>
+
+<!-- ============ OUR TIME (live) ============ -->
+<style>
+#time{text-align:center;background:linear-gradient(#0f0509,#1d0913)}
+.clock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);max-width:1000px;margin:0 auto}
+.clock div{padding:clamp(16px,2.4vw,28px) 6px;border-radius:22px;background:linear-gradient(160deg,rgba(243,201,139,.14),rgba(255,92,138,.06));border:1px solid rgba(243,201,139,.28)}
+.clock b{display:block;font:500 clamp(34px,6vw,72px)/1 Jost,sans-serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.clock span{display:block;margin-top:8px;font:500 clamp(11px,1.3vw,14px) Jost,sans-serif;color:var(--soft)}
+.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1000px;margin:26px auto 0}
+.totals div{padding:18px 10px;border-radius:18px;border:1px solid rgba(255,209,220,.14);background:rgba(255,255,255,.03)}
+.totals b{display:block;font:500 clamp(22px,3vw,34px)/1.1 Jost,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.totals span{font-size:17px;font-style:italic;color:var(--soft)}
+@media(max-width:700px){.clock{grid-template-columns:repeat(3,minmax(0,1fr))}.totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="time">
+  <div class="wrap">
+    <h2 class="h script reveal">We have been us for</h2>
+    <p class="sub reveal">Counting every second since 13 December 2018, and never planning to stop.</p>
+    <div class="clock reveal" id="clock"></div>
+    <div class="totals reveal" id="totals"></div>
+  </div>
+</section>
+
+<!-- ============ FILM ============ -->
+<style>
+#film .fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.phone{justify-self:center;width:min(380px,84vw);aspect-ratio:9/16;border-radius:46px;padding:12px;background:#080204;box-shadow:0 0 0 2px #5a3a1c,0 40px 100px rgba(0,0,0,.65),0 0 100px rgba(243,201,139,.22)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:36px;background:#000}
+#film h2{text-align:left}#film p{font-size:23px;color:var(--soft);max-width:22em}
+@media(max-width:760px){#film .fg{grid-template-columns:minmax(0,1fr)}#film h2,#film .ft{text-align:center}#film p{margin-inline:auto}}
+</style>
+<section class="band" id="film">
+  <div class="wrap fg">
+    <div class="phone reveal"><video id="vid" src="video/anniversary.mp4" poster="video/anniversary-poster.jpg" controls playsinline preload="metadata"></video></div>
+    <div class="ft reveal"><div class="k" style="text-align:inherit">our anniversary film</div><h2 class="h script">Eight years, in thirty seconds</h2><p>It's impossible to fit us into one film, but I tried. Turn the sound up, Meri Jaan.</p></div>
+  </div>
+</section>
+
+<!-- ============ US IN MOTION ============ -->
+<style>
+#motion{background:linear-gradient(#0f0509,#1d0913 50%,#0f0509)}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);perspective:1600px}
+@media(max-width:700px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mv{margin:0;border:0;padding:10px 10px 0;background:var(--paper);border-radius:8px;box-shadow:0 26px 60px rgba(0,0,0,.55);transform:rotate(var(--r)) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .3s ease-out;cursor:pointer;animation:float 6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes float{50%{translate:0 -10px}}
+.mv video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:#222}
+.mv figcaption{font:400 clamp(22px,2.6vw,30px)/1.2 "Great Vibes",cursive;color:#7a1640;padding:8px 4px 12px;text-align:center}
+#mbox{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(8,2,5,.92);padding:16px}
+#mbox.on{display:grid}
+#mbox video{max-width:94vw;max-height:86vh;border-radius:14px}
+.x{position:absolute;top:12px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px}
+</style>
+<section class="band" id="motion">
+  <div class="wrap">
+    <h2 class="h script reveal">Us, in motion</h2>
+    <p class="sub reveal">Eight years of standing next to each other. Tap one to see it big.</p>
+    <div class="mg" id="mg"></div>
+  </div>
+</section>
+<div id="mbox" role="dialog" aria-label="Video"><video id="mboxv" muted loop playsinline autoplay></video><button class="x" id="mboxx" aria-label="Close">×</button></div>
+
+<!-- ============ PROMISE DECK ============ -->
+<style>
+#promises{text-align:center}
+.deck{position:relative;width:min(400px,86vw);height:min(500px,108vw);margin:0 auto;perspective:1600px}
+.pc{position:absolute;inset:0;border-radius:28px;padding:34px 28px;display:grid;align-content:center;justify-items:center;gap:14px;background:linear-gradient(160deg,#4a1430,#1d0913 70%);border:1px solid rgba(243,201,139,.45);box-shadow:0 30px 70px rgba(0,0,0,.6);transform:var(--b);transition:transform .9s cubic-bezier(.3,1,.4,1),opacity .9s;cursor:pointer;transform-origin:50% 120%}
+.pc .n{font:400 clamp(110px,26vw,150px)/.8 "Great Vibes",cursive;color:var(--gold)}
+.pc .l{font:500 13px Jost,sans-serif;color:var(--gold2)}
+.pc .t{font-size:clamp(26px,5.5vw,32px);line-height:1.25;color:#fff;text-wrap:balance}
+.pc.gone{transform:translate(-130%,-10%) rotate(-28deg);opacity:0;pointer-events:none}
+.dctl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:28px}
+.dcount{font:500 15px Jost,sans-serif;color:var(--soft);min-width:7em}
+.pend{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;font-size:clamp(28px,5vw,34px);color:#fff;padding:20px;text-wrap:balance}
+</style>
+<section class="band" id="promises">
+  <div class="wrap">
+    <h2 class="h script reveal">8 years, 8 promises</h2>
+    <p class="sub reveal">One promise for every year you've given me. Tap the card for the next one.</p>
+    <div class="deck reveal" id="deck"><div class="pend"><div class="script" style="font-size:clamp(46px,9vw,64px);color:var(--gold)">…and a million more</div><div>still unwritten, all of them yours.</div></div></div>
+    <div class="dctl"><button class="btn ghost" id="dback">Start again</button><span class="dcount" id="dcount">Promise 1 of 8</span><button class="btn" id="dnext">Next ♥</button></div>
+  </div>
+</section>
+
+<!-- ============ ROSE GARDEN ============ -->
+<style>
+#garden{position:relative;height:clamp(560px,92svh,860px);overflow:hidden;background:radial-gradient(ellipse at 50% 115%,rgba(255,92,138,.32),transparent 55%),radial-gradient(circle at 82% 14%,rgba(255,240,215,.16),transparent 16%),linear-gradient(#0f0509,#1a0710 60%,#12040b);cursor:pointer}
+#gcv{position:absolute;inset:0;width:100%;height:100%}
+.gtx{position:absolute;left:0;right:0;top:clamp(56px,9vh,90px);text-align:center;padding:0 18px;pointer-events:none}
+.gtx h2{margin:0;font-size:clamp(52px,8vw,92px);color:#fff;text-shadow:0 2px 20px #000}
+.gtx p{margin:.2em 0 0;color:var(--soft);font-style:italic;font-size:22px;text-shadow:0 1px 10px #000}
+</style>
+<section id="garden" aria-label="A garden of eight roses that bloom">
+  <canvas id="gcv"></canvas>
+  <div class="gtx"><h2 class="script">8 roses for 8 years</h2><p id="gsub">One for every year you made my life bloom. Tap anywhere for petals.</p></div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<style>
+#letter{text-align:center}
+.env{position:relative;width:min(560px,90vw);aspect-ratio:1.55;margin:clamp(170px,30vw,250px) auto 0;cursor:pointer;perspective:1400px}
+.env .back,.env .front,.env .flap{position:absolute;inset:0;border-radius:12px}
+.env .back{background:#b98c52;box-shadow:0 34px 80px rgba(0,0,0,.6)}
+.env .paper{position:absolute;left:6%;right:6%;top:6%;height:88%;overflow:hidden;background:var(--paper);border-radius:6px;color:#5a1236;padding:20px;text-align:left;font-size:19px;transition:transform 1s .7s cubic-bezier(.3,.8,.3,1);z-index:2}
+.env .paper .script{font-size:38px;color:#a6401c}
+.env .front{z-index:3;background:linear-gradient(160deg,#f6dfb7,#e0b87e);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env .flap{z-index:4;height:62%;background:linear-gradient(#fae6c6,#d8ad70);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .8s cubic-bezier(.4,.1,.3,1),z-index 0s .4s}
+.seal{position:absolute;z-index:5;left:50%;top:62%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c2185b,#6e0c30);box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 0 0 5px rgba(255,255,255,.12);display:grid;place-items:center;color:#ffd7e2;font:400 44px/1 "Great Vibes",cursive;transition:transform .5s,opacity .5s}
+.env:hover .seal{transform:scale(1.08)}
+.env.open .seal{transform:scale(0);opacity:0}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .paper{transform:translateY(-52%)}
+.tap{margin-top:22px;font:14px Jost,sans-serif;color:var(--soft)}
+#reader{position:fixed;inset:0;z-index:97;display:none;place-items:center;padding:16px;background:rgba(8,2,5,.82);backdrop-filter:blur(6px)}
+#reader.on{display:grid}
+.sheet{position:relative;width:min(680px,100%);max-height:88vh;overflow:auto;background:var(--paper) radial-gradient(circle at 100% 0,rgba(243,201,139,.18),transparent 40%);color:#4a0f2c;border-radius:10px;padding:clamp(26px,5vw,58px);text-align:left;box-shadow:0 40px 100px rgba(0,0,0,.6);animation:unfold .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes unfold{from{transform:perspective(1000px) rotateX(-70deg) translateY(80px);opacity:0}}
+.sheet h3{margin:0 0 .3em;font-size:56px;color:#a6401c}
+.sheet p{margin:0 0 1em;font-size:22px;line-height:1.65}
+.sheet.anim p{animation:inup 1s both}
+.sheet .sign{text-align:right;font-family:"Great Vibes",cursive;font-size:40px;color:#a6401c}
+.sheet .x{background:rgba(166,64,28,.12);color:#a6401c}
+</style>
+<section class="band" id="letter">
+  <div class="wrap reveal">
+    <h2 class="h script">One more letter</h2>
+    <p class="sub">Eight years deserve their own envelope. Tap the seal.</p>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Open the anniversary letter">
+      <div class="back"></div>
+      <div class="paper"><div class="script">Meri Jaan,</div>Eight years ago today, on 13 December 2018…</div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">8</div>
+    </div>
+    <div class="tap">tap to open</div>
+  </div>
+</section>
+<div id="reader" role="dialog" aria-label="Anniversary letter from Hassan">
+  <div class="sheet" id="sheet">
+    <button class="x" id="rx" aria-label="Close letter">×</button>
+    <h3 class="script">Meri Jaan,</h3>
+    <div id="ltext">
+      <p>Happy 8th anniversary, my love.</p>
+      <p>Eight years ago today, on 13 December 2018, our story quietly began. I didn't know then that I was meeting the person who would become my whole world. I only knew that talking to you felt different from talking to anyone else, and that I never wanted it to stop.</p>
+      <p>Eight years. Two thousand nine hundred and twenty-two days. Every single one of them with you somewhere in it: on the days we laughed, on the days we weren't speaking, on the days we were angry, and on the days we had no idea what would happen next.</p>
+      <p>We were so young when we started. We have grown up side by side. We changed, our lives changed, the world around us changed. But somewhere in all of that changing, one thing stayed exactly where it was: us.</p>
+      <p>I won't pretend it was always easy. We have had our storms. There were arguments that lasted too long, words that should never have been said, and nights when I honestly wondered whether we would make it. But every single time, we chose each other again. That is what I am proudest of. Not that we never fell, but that we always got back up, together.</p>
+      <p>Thank you for eight years of patience with me. Thank you for understanding me without my saying a word, and for staying even when I made it hard. Thank you for every silly face, every late-night conversation, every "I'm fine" that I slowly learned to read correctly, and every "I love you" that rescued a bad day.</p>
+      <p>You are not just my girlfriend, Areeba. You are my best friend, my habit, my home and my peace. You are my Meri Dunia. And soon, In shaa Allah, you will be my wife, and I will finally get to call you mine in front of the whole world.</p>
+      <p>So here is my promise for the next eight years, and every year after that: I will keep choosing you. On the easy days and the hard ones. When we are laughing and when we are fighting. When we are young and silly, and when we are old and still silly.</p>
+      <p>Happy anniversary, Meri Jaan. My love, my world, my everything. Eight down, forever to go.</p>
+    </div>
+    <p class="sign">Forever and always yours,<br>Hassan</p>
+  </div>
+</div>
+
+<!-- ============ LANTERNS ============ -->
+<style>
+#lanterns{position:relative;height:clamp(560px,92svh,860px);overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(255,150,60,.25),transparent 55%),linear-gradient(#06020a,#120614 55%,#1d0913);cursor:pointer}
+#lcv{position:absolute;inset:0;width:100%;height:100%}
+.ltx{position:absolute;left:0;right:0;top:clamp(56px,9vh,90px);text-align:center;padding:0 18px;pointer-events:none}
+.ltx h2{margin:0;font-size:clamp(46px,7vw,84px);color:#fff;text-shadow:0 2px 20px #000}
+.ltx p{margin:.2em auto 0;max-width:30em;color:var(--soft);font-style:italic;font-size:22px;text-shadow:0 1px 10px #000}
+#lwish{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,80px);text-align:center;padding:0 20px;font:400 clamp(30px,4.6vw,46px)/1.2 "Great Vibes",cursive;color:var(--gold2);text-shadow:0 2px 16px #000;pointer-events:none;transition:opacity .6s;text-wrap:balance}
+#lcount{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:500 14px Jost,sans-serif;color:var(--soft);pointer-events:none}
+</style>
+<section id="lanterns" aria-label="Release eight wish lanterns">
+  <canvas id="lcv"></canvas>
+  <div class="ltx"><h2 class="script">Eight lanterns, eight wishes</h2><p>For our next eight years. Tap the sky to send each one up.</p></div>
+  <div id="lwish"></div>
+  <div id="lcount">0 of 8 lanterns</div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<style>
+#end{text-align:center;padding:130px 20px 150px;background:radial-gradient(ellipse at 50% 0,rgba(243,201,139,.16),transparent 60%),linear-gradient(#1d0913,#0f0509)}
+#end h2{margin:0;font-size:clamp(60px,11vw,128px);color:var(--gold2);text-shadow:0 0 50px rgba(243,201,139,.4)}
+#end p{margin:.3em 0 1.6em;font-size:clamp(24px,3vw,32px);color:var(--soft);font-style:italic}
+.ebtns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.esign{margin-top:46px;font:400 46px/1 "Great Vibes",cursive;color:var(--gold)}
+</style>
+<section id="end">
+  <h2 class="script reveal">Happy 8th Anniversary, Meri Jaan</h2>
+  <p class="reveal">Eight down, forever to go.</p>
+  <div class="ebtns"><button class="btn" id="celebrate">Celebrate with me ♥</button><a class="btn ghost" href="./">Back to your birthday site</a></div>
+  <div class="esign">Forever yours, Hassan</div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const START=Date.UTC(2018,11,12,19),ANNIV=Date.UTC(2026,11,12,19);
+const P=[["p01.jpg",.5,.46],["p02.jpg",.42,.22],["p03.jpg",.4,.2],["p04.jpg",.33,.25],["p05.jpg",.3,.37],["p06.jpg",.4,.33],["p07.jpg",.45,.45],["p08.jpg",.55,.45],["p09.jpg",.47,.45],["p10.jpg",.25,.35],["p11.jpg",.58,.45],["p12.jpg",.3,.2],["p13.jpg",.5,.45],["p14.jpg",.58,.33],["p15.jpg",.38,.15],["p16.jpg",.25,.55],["p17.jpg",.55,.4],["p18.jpg",.5,.4],["p19.jpg",.5,.4],["p20.jpg",.5,.45],["p21.jpg",.33,.3],["p22.jpg",.45,.3],["p23.jpg",.47,.47],["p24.jpg",.48,.45],["p25.jpg",.55,.45],["p26.jpg",.53,.48],["p27.jpg",.5,.2],["p28.jpg",.5,.15],["p29.jpg",.5,.15],["p30.jpg",.6,.15],["p31.jpg",.5,.35],["p32.jpg",.55,.35],["p33.jpg",.47,.45]];
+window.__A={P};
+
+/* ---------- FX: hearts, confetti, fireworks ---------- */
+const fx=$("#fx"),fc=fx.getContext("2d");let parts=[],fxOn=false;
+function sizeFx(){fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio;fc.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}sizeFx();addEventListener("resize",sizeFx);
+function heartPath(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);c.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);c.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);c.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);c.fill()}
+const COLS=["#f3c98b","#ffe3b0","#ff5c8a","#ff8fb0","#ffffff","#ffd1dc"];
+function burst(x,y,n=80,sp=1){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(3+Math.random()*7)*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,s:6+Math.random()*12,c:COLS[i%6],h:Math.random()<.55,r:Math.random()*6,vr:(Math.random()-.5)*.3,l:1})}run()}
+function rain(n=160){for(let i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,s:6+Math.random()*12,c:COLS[i%6],h:Math.random()<.5,r:Math.random()*6,vr:(Math.random()-.5)*.2,l:1.6});run()}
+function explode(x,y){const c1=COLS[Math.random()*6|0],c2=COLS[Math.random()*6|0],n=80,hrt=Math.random()<.45;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;let vx,vy;if(hrt){vx=16*Math.sin(a)**3*.34;vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.34}else{const v=4+Math.random()*3.5;vx=Math.cos(a)*v;vy=Math.sin(a)*v}parts.push({x,y,vx,vy,s:2.7,c:i%2?c1:c2,o:true,g:.06,dr:.94,r:0,vr:0,l:1.1,fd:.012})}}
+function fireworks(sec=6){const end=performance.now()+sec*1000;(function launch(){if(performance.now()>end)return;parts.push({x:innerWidth*(.15+Math.random()*.7),y:innerHeight+10,vx:(Math.random()-.5)*2,vy:-(innerHeight/62+Math.random()*3),s:3,c:"#fff3d6",o:true,rk:true,r:0,vr:0,l:2});run();setTimeout(launch,260+Math.random()*380)})()}
+function run(){if(fxOn)return;fxOn=true;requestAnimationFrame(tick)}
+function tick(){fc.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l>0&&p.y<innerHeight+40);for(const p of parts){p.vy+=p.g??.18;p.vx*=p.dr??.99;if(p.dr)p.vy*=p.dr;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=p.fd??.006;if(p.rk&&p.vy>-1.2){p.l=0;explode(p.x,p.y);continue}fc.globalAlpha=Math.max(0,Math.min(1,p.l));fc.fillStyle=p.c;if(p.o){fc.beginPath();fc.arc(p.x,p.y,p.s,0,7);fc.fill()}else if(p.h)heartPath(fc,p.x,p.y,p.s);else{fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);fc.restore()}}fc.globalAlpha=1;if(parts.length)requestAnimationFrame(tick);else{fxOn=false;fc.clearRect(0,0,innerWidth,innerHeight)}}
+
+/* ---------- gold dust behind the lock ---------- */
+const gd=$("#gdust"),gx=gd.getContext("2d");let dust=[],gateOn=true;
+function sizeD(){gd.width=innerWidth;gd.height=innerHeight;dust=Array.from({length:90},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.6+Math.random()*2,v:.15+Math.random()*.5,p:Math.random()*6}))}sizeD();addEventListener("resize",sizeD);
+(function dustT(t){if(!gateOn)return;gx.clearRect(0,0,gd.width,gd.height);for(const d of dust){d.y-=d.v;if(d.y<-5){d.y=gd.height+5;d.x=Math.random()*gd.width}gx.globalAlpha=.3+.5*Math.abs(Math.sin(t/900+d.p));gx.fillStyle="#ffe3b0";gx.beginPath();gx.arc(d.x+Math.sin(t/1400+d.p)*12,d.y,d.r,0,7);gx.fill()}requestAnimationFrame(dustT)})(0);
+
+/* ---------- lock: opens on 13 Dec (Pakistan time), or with a right answer, or Hassan's PIN ---------- */
+const PIN="6736";let saved=false;try{saved=localStorage.getItem("a8open")==="1"}catch(e){}
+const isOpen=()=>Date.now()>=ANNIV||saved;
+const QS=[
+ {q:"When did our story begin?",ok:v=>{if(/^(13122018|131218)$/.test(v.replace(/\D/g,"")))return true;const t=v.replace(/december|dec/g," 12 ").replace(/[^0-9]+/g," ").trim().split(" ");return t.includes("13")&&t.includes("12")&&t.every(x=>["13","12","2018","18"].includes(x))}},
+ {q:"What do I call you when I'm being cute?",ok:v=>/(^|\s)(meri\s*)?(jaan|janu|jaanu|jan|dunia|duniya)(\s|$)/.test(v)},
+ {q:"How many years of us are we celebrating?",ok:v=>/(^|\D)8(\D|$)|eight|aath/.test(v)}];
+let qi=0,qb=0,lt=0,unlocking=false;
+const BADS=["Hmm, not quite. Try again, Janu 😏","Close, but no. Think harder!","Wrong! Hassan is heartbroken 💔","Nope. Want to try another question?"];
+const TIPS=["Not yet, Janu. Patience 😌","Still locked. Nice try though.","No peeking, Mrs. Hassan-to-be!","Answer a question below, or wait for midnight."];
+function gateState(){const o=isOpen();$("#gcount").hidden=o;$("#q").hidden=o;$("#lock").classList.toggle("ready",o);
+  $("#gmsg").textContent=o?(Date.now()>=ANNIV?"It's our day, Meri Jaan. Tap the lock to open eight years of us.":"You knew the answer. Tap the lock, Meri Jaan."):"This keepsake opens by itself at 12:00 am on 13 December, the day we turn eight.";
+  if(!o){const d=ANNIV-Date.now(),p=v=>String(v).padStart(2,"0");$("#gcount").innerHTML=[[d/864e5|0,"days"],[d/36e5%24|0,"hours"],[d/6e4%60|0,"minutes"],[d/1e3%60|0,"seconds"]].map(([v,l])=>`<div>${p(v)}<small>${l}</small></div>`).join("")}}
+gateState();const gi=setInterval(()=>{if(gateOn)gateState();else clearInterval(gi)},1000);
+$("#qn").addEventListener("click",()=>{qi=(qi+1)%QS.length;$("#qq").textContent=QS[qi].q;$("#qi").value="";$("#qmsg").textContent=""});
+$("#q").addEventListener("submit",e=>{e.preventDefault();const v=$("#qi").value.toLowerCase().trim().replace(/\s+/g," ");if(!v)return;
+  const pin=v.replace(/\s/g,"")===PIN;
+  if(pin||QS[qi].ok(v)){if(!pin){saved=true;try{localStorage.setItem("a8open","1")}catch(e){}}$("#qmsg").textContent="Correct! Opening it for you… 💖";$("#qi").blur();unlock();return}
+  const f=$("#q");f.classList.remove("bad");void f.offsetWidth;f.classList.add("bad");$("#qmsg").textContent=BADS[qb++%BADS.length]});
+$("#lock").addEventListener("click",()=>{if(isOpen()||unlocking){unlock();return}const l=$("#lock");l.classList.remove("shake");void l.offsetWidth;l.classList.add("shake");$("#gtip").textContent=TIPS[lt++%TIPS.length]});
+function unlock(){if(unlocking)return;unlocking=true;startMusic();const l=$("#lock");l.classList.remove("shake","ready");l.classList.add("open");const r=l.getBoundingClientRect();
+  setTimeout(()=>{$("#flash").classList.add("on");burst(r.left+r.width/2,r.top+r.height/2,160,1.3);$("#gate").classList.add("opening")},650);
+  setTimeout(()=>{$("#gate").classList.add("gone");document.body.classList.remove("locked");document.body.classList.add("in");scrollTo(0,0);gateOn=false;if(window.__startHero)window.__startHero();else window.__heroWanted=true;fireworks(6);rain(180)},1700)}
+
+/* ---------- music ---------- */
+const au=$("#audio"),mus=$("#mus");
+function startMusic(){au.volume=.75;au.play().then(()=>mus.classList.add("on")).catch(()=>{})}
+mus.addEventListener("click",()=>{if(au.paused){au.play().then(()=>mus.classList.add("on")).catch(()=>{})}else{au.pause();mus.classList.remove("on")}});
+function duck(v){let resume=false;v.addEventListener("play",()=>{if(v.muted)return;resume=!au.paused;au.pause();mus.classList.remove("on")});v.addEventListener("pause",()=>{if(resume){au.play().catch(()=>{});mus.classList.add("on");resume=false}})}
+duck($("#vid"));
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* ---------- live time together ---------- */
+const pad=v=>String(v).padStart(2,"0"),fmt=n=>n.toLocaleString("en-US");
+function together(){const now=Date.now(),pk=new Date(now+5*36e5);let y=pk.getUTCFullYear()-2018;const ann=Date.UTC(pk.getUTCFullYear(),11,12,19);if(now<ann)y--;const lastAnn=Date.UTC(2018+y,11,12,19);let r=now-lastAnn;
+  const d=Math.floor(r/864e5);r-=d*864e5;const h=Math.floor(r/36e5);r-=h*36e5;const m=Math.floor(r/6e4);r-=m*6e4;const s=Math.floor(r/1e3);
+  $("#clock").innerHTML=[[y,y===1?"year":"years"],[d,"days"],[pad(h),"hours"],[pad(m),"minutes"],[pad(s),"seconds"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+  const T=now-START;$("#totals").innerHTML=[[fmt(Math.floor(T/864e5)),"days together"],[fmt(Math.floor(T/36e5)),"hours of us"],[fmt(Math.floor(T/6e4)),"minutes of loving you"],["1","forever, still going"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}
+together();setInterval(together,1000);
+
+/* ---------- us in motion ---------- */
+const MV=[[1,"us, always"],[2,"my favourite face"],[3,"you + me"],[4,"partners in everything"],[5,"my forever person"],[6,"Hassan & Areeba"]];
+$("#mg").innerHTML=MV.map(([n,c],k)=>`<button class="mv reveal" style="--r:${[-3,2,-2,3,-1,2][k]}deg;--d:-${k*1.1}s" data-n="${n}"><video src="video/us-${n}.mp4" muted loop playsinline preload="metadata" aria-label="Hassan and Areeba"></video><figcaption>${c}</figcaption></button>`).join("");
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video");if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
+document.querySelectorAll(".mv").forEach(el=>{io.observe(el);vio.observe(el);
+  el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=el.getBoundingClientRect();el.style.setProperty("--ty",((e.clientX-r.left)/r.width-.5)*16+"deg");el.style.setProperty("--tx",-((e.clientY-r.top)/r.height-.5)*16+"deg")});
+  el.addEventListener("pointerleave",()=>{el.style.setProperty("--tx","0deg");el.style.setProperty("--ty","0deg")});
+  el.addEventListener("click",()=>{const v=$("#mboxv");v.src=`video/us-${el.dataset.n}.mp4`;$("#mbox").classList.add("on");v.play().catch(()=>{})})});
+$("#mboxx").onclick=()=>{$("#mbox").classList.remove("on");$("#mboxv").pause()};
+$("#mbox").addEventListener("click",e=>{if(e.target.id==="mbox"){$("#mbox").classList.remove("on");$("#mboxv").pause()}});
+
+/* ---------- promise deck ---------- */
+const PROMISES=["I promise to choose you, every single day.","I promise to listen, even when I think I'm right.","I promise to make you laugh on your worst days.","I promise to keep every silly face of yours safe forever.","I promise to stand beside you in front of the whole world.","I promise never to let a fight end without \"I love you\".","I promise to keep learning you, year after year.","I promise to make you mine forever, In shaa Allah, and to deserve you every day after."];
+const deck=$("#deck");let di=0;
+PROMISES.slice().reverse().forEach((t,k)=>{const i=PROMISES.length-1-k,c=document.createElement("div");c.className="pc";c.style.setProperty("--b",`translateY(${i*-6}px) rotate(${(i%2?1:-1)*i*.8}deg)`);c.innerHTML=`<div class="n">${i+1}</div><div class="l">Promise ${i+1} of 8</div><div class="t"></div>`;c.querySelector(".t").textContent=t;c.addEventListener("click",nextP);deck.appendChild(c)});
+const cards=[...deck.querySelectorAll(".pc")].reverse();
+function nextP(){if(di>=cards.length)return;cards[di].classList.add("gone");const r=deck.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26,.6);di++;$("#dcount").textContent=di<8?`Promise ${di+1} of 8`:"All 8 promises, kept forever";if(di===8)fireworks(4)}
+$("#dnext").onclick=nextP;$("#dback").onclick=()=>{cards.forEach(c=>c.classList.remove("gone"));di=0;$("#dcount").textContent="Promise 1 of 8"};
+
+/* ---------- rose garden ---------- */
+const gn=$("#garden"),gcv=$("#gcv"),g=gcv.getContext("2d");let GW=0,GH=0,gOn=false,bloomT=0,pet=[],flies=[];
+function sizeG(){const d=Math.min(devicePixelRatio,2);GW=gn.clientWidth;GH=gn.clientHeight;gcv.width=GW*d;gcv.height=GH*d;g.setTransform(d,0,0,d,0,0);flies=Array.from({length:26},()=>({x:Math.random()*GW,y:GH*(.3+Math.random()*.6),p:Math.random()*6,v:.3+Math.random()*.6}))}
+sizeG();addEventListener("resize",sizeG);
+const RC=[["#ff5c8a","#b3123f","#ffc2d3"],["#ff8fb0","#d13a6a","#ffe0ea"],["#f3c98b","#c98a3c","#fff1d6"],["#ff3d6e","#8e0b33","#ffb3c6"],["#ffb3c8","#e0607f","#fff0f4"],["#e0436f","#7d0a2c","#ff9fb8"],["#ffd1dc","#e88aa2","#ffffff"],["#ff6f96","#a5143f","#ffd0dc"]];
+function lay(){const port=GW<GH;return RC.map((c,i)=>{const cx=port?[.18,.5,.82,.3,.7,.14,.5,.86][i]:[.1,.22,.36,.5,.64,.78,.9,.5][i],cy=port?[.48,.4,.48,.62,.62,.74,.78,.74][i]:[.62,.5,.6,.46,.6,.5,.62,.74][i];return{x:cx*GW,y:cy*GH,R:Math.min(GW,GH)*(port?.105:.085)*(i===7&&!port?.8:1),c}})}
+let ROS=lay();addEventListener("resize",()=>ROS=lay());
+function rose(x,y,R,p,c,t,i){if(p<=0){g.fillStyle=c[1];g.beginPath();g.ellipse(x,y,R*.16,R*.24,0,0,7);g.fill();return}
+  g.save();g.translate(x,y);g.rotate(Math.sin(t/1600+i)*.05);
+  for(let L=4;L>=0;L--){const q=Math.max(0,Math.min(1,p*1.5-(4-L)*.12));if(q<=0)continue;const n=5+(L>2?1:0),dist=R*(.08+.15*L)*q,rw=R*(.24+.12*L)*(.4+.6*q),rh=rw*.78;
+    for(let k=0;k<n;k++){const a=k/n*Math.PI*2+L*.7+i;g.fillStyle=L>=3?c[0]:L>=1?c[1]:c[1];g.globalAlpha=.9;g.beginPath();g.ellipse(Math.cos(a)*dist,Math.sin(a)*dist*.85,rw,rh,a,0,7);g.fill();g.globalAlpha=.35;g.strokeStyle=c[2];g.lineWidth=1;g.stroke()}}
+  g.globalAlpha=1;g.strokeStyle=c[2];g.lineWidth=1.6;g.beginPath();for(let a=0;a<12;a+=.2){const r=R*.03*a*q2(p);g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.stroke();g.restore()}
+function q2(p){return Math.min(1,p*1.3)}
+function gTick(t){if(!gOn)return;if(gn.clientWidth!==GW||gn.clientHeight!==GH){sizeG();ROS=lay()}g.clearRect(0,0,GW,GH);const e=bloomT?(t-bloomT)/1000:0;
+  for(const f of flies){f.x+=Math.sin(t/1500+f.p)*.4;f.y+=Math.cos(t/1800+f.p)*.3;g.globalAlpha=.25+.6*Math.abs(Math.sin(t/700+f.p));g.fillStyle="#ffe3b0";g.beginPath();g.arc(f.x,f.y,1.8,0,7);g.fill()}g.globalAlpha=1;
+  ROS.forEach((r,i)=>{const sw=Math.sin(t/1100+i)*5,hx=r.x+sw;g.strokeStyle="#3f7a4f";g.lineWidth=3.2;g.beginPath();g.moveTo(r.x+(i-3.5)*4,GH+5);g.quadraticCurveTo(r.x-(i%2?18:-18),(GH+r.y)/2,hx,r.y+r.R*.25);g.stroke();
+    g.fillStyle="#4d8f5e";for(const s of [.55,.75]){const ly=r.y+(GH-r.y)*s,lx=r.x+(i%2?-1:1)*8;g.beginPath();g.ellipse(lx+(i%2?-14:14),ly,16,7,(i%2?.6:-.6),0,7);g.fill()}
+    const p=bloomT?Math.min(1,Math.max(0,(e-i*.35)/2)):0;rose(hx,r.y,r.R*(.55+.45*p),p,r.c,t,i)});
+  if(bloomT&&e>1.5&&Math.random()<.5)pet.push({x:Math.random()*GW,y:-10,v:.7+Math.random()*1.3,s:5+Math.random()*6,p:Math.random()*6,c:RC[Math.random()*8|0][0]});
+  pet=pet.filter(q=>q.y<GH+12);for(const q of pet){q.y+=q.v;q.x+=Math.sin(t/600+q.p)*.8;g.globalAlpha=.8;g.fillStyle=q.c;g.beginPath();g.ellipse(q.x,q.y,q.s,q.s*.6,t/500+q.p,0,7);g.fill()}g.globalAlpha=1;
+  requestAnimationFrame(gTick)}
+new IntersectionObserver(([en])=>{gOn=en.isIntersecting;if(gOn){if(!bloomT&&en.intersectionRatio>.35)bloomT=performance.now();requestAnimationFrame(gTick)}},{threshold:[0,.35,.6]}).observe(gn);
+gn.addEventListener("click",e=>{if(!bloomT)bloomT=performance.now();for(let i=0;i<40;i++)pet.push({x:e.clientX-gn.getBoundingClientRect().left+(Math.random()-.5)*80,y:e.clientY-gn.getBoundingClientRect().top-40-Math.random()*60,v:.8+Math.random()*1.4,s:5+Math.random()*6,p:Math.random()*6,c:RC[Math.random()*8|0][0]});burst(e.clientX,e.clientY,24,.5)});
+
+/* ---------- envelope + letter ---------- */
+const env=$("#env");
+function openEnv(){if(env.classList.contains("open")){$("#reader").classList.add("on");return}env.classList.add("open");const r=env.getBoundingClientRect();setTimeout(()=>burst(r.left+r.width/2,r.top+r.height*.4,70,.9),600);setTimeout(()=>{const s=$("#sheet");s.classList.add("anim");s.scrollTop=0;document.querySelectorAll("#ltext p,#sheet .sign").forEach((p,i)=>p.style.animationDelay=Math.min(.4+i*.55,3.2)+"s");$("#reader").classList.add("on")},1900)}
+env.addEventListener("click",openEnv);env.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv()}});
+$("#rx").onclick=()=>$("#reader").classList.remove("on");
+$("#reader").addEventListener("click",e=>{if(e.target.id==="reader")$("#reader").classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("#reader").classList.remove("on");$("#mbox").classList.remove("on")}});
+
+/* ---------- lanterns ---------- */
+const WISH=["A home with both our names on the door.","More late-night talks, fewer goodbyes.","The whole world, with your hand in mine.","Growing old and still being silly together.","Your smile, every single morning.","Patience and softness on our hard days.","Our wedding day, In shaa Allah.","Forever, and then a little longer."];
+const ls=$("#lanterns"),lc=$("#lcv"),lx=lc.getContext("2d");let LW=0,LH=0,lOn=false,lans=[],lstars=[],sent=0;
+function sizeL(){const d=Math.min(devicePixelRatio,2);LW=ls.clientWidth;LH=ls.clientHeight;lc.width=LW*d;lc.height=LH*d;lx.setTransform(d,0,0,d,0,0);lstars=Array.from({length:220},()=>({x:Math.random()*LW,y:Math.random()*LH*.8,r:.3+Math.random()*1.2,p:Math.random()*6}))}
+sizeL();addEventListener("resize",sizeL);
+function lantern(x,y,s,fl,a){lx.save();lx.translate(x,y);lx.globalAlpha=a;const gl=lx.createRadialGradient(0,0,2,0,0,s*2.6);gl.addColorStop(0,"rgba(255,190,90,.55)");gl.addColorStop(1,"rgba(255,140,40,0)");lx.fillStyle=gl;lx.beginPath();lx.arc(0,0,s*2.6,0,7);lx.fill();
+  const body=lx.createLinearGradient(0,-s,0,s);body.addColorStop(0,"#ffcf7a");body.addColorStop(1,`rgba(255,${120+fl*40|0},40,1)`);lx.fillStyle=body;lx.beginPath();lx.moveTo(-s*.62,-s);lx.lineTo(s*.62,-s);lx.lineTo(s*.8,s*.9);lx.lineTo(-s*.8,s*.9);lx.closePath();lx.fill();
+  lx.fillStyle="#fff4c8";lx.globalAlpha=a*(.6+.4*fl);lx.beginPath();lx.ellipse(0,s*.95,s*.22,s*.12,0,0,7);lx.fill();lx.restore()}
+function lTick(t){if(!lOn)return;if(ls.clientWidth!==LW||ls.clientHeight!==LH)sizeL();lx.clearRect(0,0,LW,LH);
+  for(const s of lstars){lx.globalAlpha=.3+.6*Math.abs(Math.sin(t/1200+s.p));lx.fillStyle="#fff";lx.beginPath();lx.arc(s.x,s.y,s.r,0,7);lx.fill()}lx.globalAlpha=1;
+  lans=lans.filter(L=>L.y>-80);for(const L of lans){L.y-=L.v;L.x+=Math.sin(t/1300+L.p)*.35;L.s=Math.max(9,L.s*.9992);const a=Math.min(1,(t-L.t0)/600)*Math.min(1,(L.y+80)/180);lantern(L.x,L.y,L.s,Math.abs(Math.sin(t/180+L.p)),a)}
+  requestAnimationFrame(lTick)}
+new IntersectionObserver(([en])=>{lOn=en.isIntersecting;if(lOn)requestAnimationFrame(lTick)}).observe(ls);
+ls.addEventListener("click",e=>{const r=ls.getBoundingClientRect();lans.push({x:e.clientX-r.left,y:Math.min(LH-40,e.clientY-r.top+40),v:.55+Math.random()*.35,s:Math.min(LW,LH)*.04+6,p:Math.random()*6,t0:performance.now()});
+  if(sent<8){const w=$("#lwish");w.style.opacity=0;const i=sent;setTimeout(()=>{w.textContent=WISH[i];w.style.opacity=1},250);sent++;$("#lcount").textContent=sent<8?`${sent} of 8 lanterns`:"All 8 wishes are in the sky. Every one of them is you.";if(sent===8)setTimeout(()=>fireworks(5),900)}});
+
+/* ---------- finale ---------- */
+$("#celebrate").addEventListener("click",()=>{fireworks(8);rain(220);if(au.paused)startMusic()});
+}
+</script>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+const {P}=window.__A;const cv=document.getElementById("h3d"),hero=document.getElementById("hero");
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(0,0,17);
+const grp=new THREE.Group();scene.add(grp);
+const IDS=[30,21,10,5,31,13,18,16,23,12,4,20,24,26,9,11,28,22,2,32,3,25];const N=IDS.length,cards=[];
+function tex(img,p){const c=document.createElement("canvas"),w=320,h=420,b=12,r=20;c.width=w;c.height=h;const x=c.getContext("2d");
+  const rr=(X,Y,W,H,Rr)=>{x.beginPath();x.moveTo(X+Rr,Y);x.arcTo(X+W,Y,X+W,Y+H,Rr);x.arcTo(X+W,Y+H,X,Y+H,Rr);x.arcTo(X,Y+H,X,Y,Rr);x.arcTo(X,Y,X+W,Y,Rr);x.closePath()};
+  rr(0,0,w,h,r);x.fillStyle="#ffe9c4";x.fill();rr(b,b,w-2*b,h-2*b,r-7);x.save();x.clip();const iw=img.naturalWidth,ih=img.naturalHeight,tw=w-2*b,th=h-2*b,s=Math.max(tw/iw,th/ih),dw=iw*s,dh=ih*s;
+  x.drawImage(img,b+Math.min(0,Math.max(tw-dw,tw/2-p[1]*dw)),b+Math.min(0,Math.max(th-dh,th/2-p[2]*dh)),dw,dh);x.restore();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const geo=new THREE.PlaneGeometry(1.2,1.575);
+IDS.forEach((id,i)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide}));m.userData={s0:i/N*Math.PI*2};grp.add(m);cards.push(m);const im=new Image();im.onload=()=>{m.material.map=tex(im,P[id]);m.material.needsUpdate=true};im.src="md/"+P[id][0]});
+const PN=900,pg=new THREE.BufferGeometry(),pp=new Float32Array(PN*3);for(let i=0;i<PN;i++){pp[i*3]=(Math.random()-.5)*36;pp[i*3+1]=(Math.random()-.5)*24;pp[i*3+2]=(Math.random()-.5)*18-3}
+pg.setAttribute("position",new THREE.BufferAttribute(pp,3));
+const dot=(()=>{const c=document.createElement("canvas");c.width=c.height=32;const x=c.getContext("2d"),gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,"rgba(255,240,210,1)");gr.addColorStop(1,"rgba(243,201,139,0)");x.fillStyle=gr;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})();
+scene.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.22,map:dot,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffe3b0})));
+let A=6,AI=8,port=false,cy=1.2;
+function size(){const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const vh=2*17*Math.tan(Math.PI/8),vw=vh*cam.aspect;port=cam.aspect<.85;A=port?vh*.33:Math.min(vw*.4,vh*.33);AI=port?A:Math.min(vw*.36,vh*.95);cy=port?vh*.16:vh*.1;cards.forEach(m=>m.scale.setScalar(port?.78:1))}
+size();addEventListener("resize",size);
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const clock=new THREE.Clock();let st=-1;window.__startHero=()=>{st=clock.getElapsedTime()};if(window.__heroWanted)window.__startHero();
+let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(hero);
+R.setAnimationLoop(()=>{if(!vis)return;const t=clock.getElapsedTime();
+  const cyc=(t%16)/16,k=cyc<.4?0:cyc<.5?(cyc-.4)/.1:cyc<.9?1:1-(cyc-.9)/.1,e=k*k*(3-2*k);
+  grp.rotation.z=port?Math.PI/2:e*Math.PI/2;grp.rotation.y+=((Math.sin(t*.3)*.25+mx*.4)-grp.rotation.y)*.05;grp.rotation.x+=((-my*.25)-grp.rotation.x)*.05;grp.position.y=cy;
+  const Ae=port?A:AI+(A-AI)*e;cards.forEach((m,i)=>{const s=m.userData.s0+t*.12,den=1+Math.sin(s)**2,x=Ae*Math.cos(s)/den,y=Ae*Math.sin(s)*Math.cos(s)/den*1.15,z=Math.sin(s*2)*1.4;
+    const tgt=new THREE.Vector3(x,y,z);if(st<0){m.position.set(x*3,y*3,-30)}else{const q=Math.min(1,Math.max(0,(t-st-i*.06)/1.8));m.position.lerp(tgt,.03+q*.12);m.material.opacity=q}
+    m.quaternion.copy(cam.quaternion);m.quaternion.premultiply(grp.quaternion.clone().invert())});
+  R.render(scene,cam)});
+}
+</script>
+</body>
+</html>
