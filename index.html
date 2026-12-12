@@ -514,6 +514,15 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
 .prf b{display:block;font:400 74px/1 "Great Vibes",cursive;color:var(--gold)}
 .prf small{font:13px Jost,sans-serif;color:var(--soft)}
 .prb{transform:rotateY(180deg);background:var(--paper);color:#5a1236;font:400 21px/1.3 "Cormorant Garamond",Georgia,serif}
+.garden{position:relative;max-width:900px;height:clamp(340px,48vw,460px);margin:0 auto;border-radius:30px;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 110%,rgba(255,92,138,.28),transparent 60%),linear-gradient(#22091a,#14040c);border:1px solid rgba(255,209,220,.14)}
+.garden canvas{position:absolute;inset:0;width:100%;height:100%}
+.gtap{position:absolute;left:0;right:0;bottom:18px;font:500 15px Jost,sans-serif;color:var(--gold);pointer-events:none;transition:opacity .6s}
+.env8 .back{background:#c9a06a}
+.env8 .front{background:linear-gradient(160deg,#f3d9b0,#e2bb85)}
+.env8 .flap{background:linear-gradient(#f8e3c2,#dcb37a)}
+.env8 .seal{background:radial-gradient(circle at 35% 30%,#f3c98b,#a8742f);color:#5a2a10;font-size:36px}
+.rdr{position:fixed;inset:0;z-index:97;display:none;place-items:center;padding:16px;background:rgba(10,2,6,.78);backdrop-filter:blur(6px)}
+.rdr.on{display:grid}
 .asign{margin-top:40px;font-family:"Great Vibes",cursive;font-size:44px;color:var(--gold)}
 </style>
 <section class="band" id="anniv">
@@ -532,10 +541,42 @@ body.in .htxt .k,body.in .htxt h1,body.in .htxt p{opacity:1;transform:none}
       <h3 class="h script" style="font-size:clamp(40px,5.5vw,60px)">8 years, 8 promises</h3>
       <p class="sub">One for every year you've given me. Tap each one.</p>
       <div class="prs" id="prs"></div>
+      <h3 class="h script" style="font-size:clamp(40px,5.5vw,60px);margin-top:70px">8 roses for 8 years</h3>
+      <p class="sub">One for every year you made my life bloom. Tap the garden.</p>
+      <div class="garden" id="garden" role="button" tabindex="0" aria-label="Make the roses bloom"><canvas id="gcv"></canvas><div class="gtap" id="gtap">tap to bloom ✿</div></div>
+      <h3 class="h script" style="font-size:clamp(40px,5.5vw,60px);margin-top:70px">One more letter</h3>
+      <p class="sub">Eight years deserve their own envelope. Tap the gold seal.</p>
+      <div class="env env8" id="env2" role="button" tabindex="0" aria-label="Open the anniversary letter">
+        <div class="back"></div>
+        <div class="paper"><div class="script">Meri Jaan,</div>Eight years ago today, on 13 December 2018…</div>
+        <div class="front"></div>
+        <div class="flap"></div>
+        <div class="seal">8</div>
+      </div>
+      <div class="tap">tap to open</div>
       <div class="asign">Forever yours, Hassan</div>
     </div>
   </div>
 </section>
+
+<div id="reader2" class="rdr" role="dialog" aria-label="Anniversary letter from Hassan">
+  <div class="sheet" id="sheet2">
+    <button class="x" id="rx2" aria-label="Close letter">×</button>
+    <h3 class="script">Meri Jaan,</h3>
+    <div id="ltext2">
+      <p>Happy 8th anniversary, my love.</p>
+      <p>Eight years ago today, on 13 December 2018, our story quietly began. I didn't know then that I was meeting the person who would become my whole world. I only knew that talking to you felt different from talking to anyone else, and that I never wanted it to stop.</p>
+      <p>Eight years. Two thousand nine hundred and twenty-two days. Every single one of them with you somewhere in it: on the days we laughed, on the days we weren't speaking, on the days we were angry, and on the days we had no idea what would happen next.</p>
+      <p>We were so young when we started. We have grown up side by side. We changed, our lives changed, the world around us changed. But somewhere in all of that changing, one thing stayed exactly where it was: us.</p>
+      <p>I won't pretend it was always easy. We have had our storms. There were arguments that lasted too long, words that should never have been said, and nights when I honestly wondered whether we would make it. But every single time, we chose each other again. That is what I am proudest of. Not that we never fell, but that we always got back up, together.</p>
+      <p>Thank you for eight years of patience with me. Thank you for understanding me without my saying a word, and for staying even when I made it hard. Thank you for every silly face, every late-night conversation, every "I'm fine" that I slowly learned to read correctly, and every "I love you" that rescued a bad day.</p>
+      <p>You are not just my girlfriend, Areeba. You are my best friend, my habit, my home and my peace. You are my Meri Dunia. And soon, In shaa Allah, you will be my wife, and I will finally get to call you mine in front of the whole world.</p>
+      <p>So here is my promise for the next eight years, and every year after that: I will keep choosing you. On the easy days and the hard ones. When we are laughing and when we are fighting. When we are young and silly, and when we are old and still silly.</p>
+      <p>Happy anniversary, Meri Jaan. My love, my world, my everything. Eight down, forever to go.</p>
+    </div>
+    <p class="sign">Forever and always yours,<br>Hassan</p>
+  </div>
+</div>
 
 <!-- ============ FOOTER ============ -->
 <style>
@@ -658,7 +699,7 @@ let cur=GATE_TRACK,inGate=true;
 function load(i){track=(i+PLAYLIST.length)%PLAYLIST.length;cur=PLAYLIST[track];au.src=cur.src;au.loop=PLAYLIST.length===1}
 au.src=GATE_TRACK.src;au.loop=true;
 function fadeTo(fn){if(au.paused){fn();return}let v=au.volume;const iv=setInterval(()=>{v=Math.max(0,v-.05);au.volume=v;if(v<=0){clearInterval(iv);fn();au.volume=.7}},60)}
-function toSongs(){if(!inGate)return;inGate=false;const go=()=>{load(0);if(wantMusic)au.play().then(()=>{mus.classList.add("on");flash()}).catch(()=>{})};fadeTo(go)}
+function toSongs(){if(!inGate)return;inGate=false;const ad=Date.now()>=Date.UTC(2026,11,12,19)&&Date.now()<Date.UTC(2026,11,13,19);const go=()=>{load(ad?1:0);if(wantMusic)au.play().then(()=>{mus.classList.add("on");flash()}).catch(()=>{})};fadeTo(go)}
 function flash(){const m=$("#mtitle");m.textContent="♪ "+cur.title;m.classList.add("show");clearTimeout(flash.t);flash.t=setTimeout(()=>m.classList.remove("show"),3000)}
 function startMusic(){if(wantMusic)return;wantMusic=true;au.volume=.7;au.play().then(()=>{mus.classList.add("on");flash()}).catch(()=>{})}
 let bad=0;au.addEventListener("error",()=>{if(inGate)return;bad++;if(bad>=PLAYLIST.length){cur=GATE_TRACK;au.src=cur.src;au.loop=true}else load(track+1);if(wantMusic)au.play().then(()=>{mus.classList.add("on");flash()}).catch(()=>{})});
@@ -808,6 +849,33 @@ setInterval(()=>{tickAnniv();if(!annivWas&&annivOpen()){annivWas=true;y8();if(do
 const avid=$("#avid");let aresume=false;
 avid.addEventListener("play",()=>{aresume=!au.paused;au.pause();mus.classList.remove("on")});
 avid.addEventListener("pause",()=>{if(aresume){au.play().catch(()=>{});mus.classList.add("on");aresume=false}});
+
+
+/* ---------- anniversary letter (second envelope) ---------- */
+const env2=$("#env2");
+function openEnv2(){if(env2.classList.contains("open")){$("#reader2").classList.add("on");return}env2.classList.add("open");const r=env2.getBoundingClientRect();setTimeout(()=>{burst(r.left+r.width/2,r.top+r.height*.4,70,.9)},600);setTimeout(()=>{const sh=$("#sheet2");sh.classList.add("anim");sh.scrollTop=0;document.querySelectorAll("#ltext2 p,#sheet2 .sign").forEach((p,i)=>p.style.animationDelay=Math.min(.4+i*.55,3.2)+"s");$("#reader2").classList.add("on")},1900)}
+env2.addEventListener("click",openEnv2);env2.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv2()}});
+$("#rx2").onclick=()=>$("#reader2").classList.remove("on");
+$("#reader2").addEventListener("click",e=>{if(e.target.id==="reader2")$("#reader2").classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#reader2").classList.remove("on")});
+
+/* ---------- 8 roses for 8 years ---------- */
+const gd=$("#garden"),gc=$("#gcv"),gx=gc.getContext("2d");let GW=0,GH=0,bloomT0=0,blooming=false,gOn=false,gpet=[];
+function sizeG(){const d=Math.min(devicePixelRatio,2);GW=gd.clientWidth;GH=gd.clientHeight;gc.width=GW*d;gc.height=GH*d;gx.setTransform(d,0,0,d,0,0)}
+sizeG();addEventListener("resize",sizeG);
+const ROSES=Array.from({length:8},(_,i)=>{const c=(i-3.5)/3.5;return{bx:.5+c*.06,hx:.5+c*.4,hy:.4+Math.abs(c)*.12-(i%2)*.07,col:["#ff5c8a","#ff8fb0","#f3c98b","#ff3d6e","#ffb3c8","#e0436f","#ffd1dc","#ff6f96"][i],k:[4,5,4,6,5,4,6,5][i]}});
+function drawRose(cx,cy,R,k,p,col,t){gx.save();gx.translate(cx,cy);gx.rotate(t*.15);gx.shadowColor=col;gx.shadowBlur=16;gx.strokeStyle=col;gx.lineWidth=2;gx.beginPath();const N=Math.floor(360*p);for(let a=0;a<=N;a++){const th=a/360*Math.PI*2,r=R*Math.cos(k*th)*(.55+.45*Math.cos(th*.5)**2);const x=r*Math.cos(th),y=r*Math.sin(th);a?gx.lineTo(x,y):gx.moveTo(x,y)}gx.stroke();gx.globalAlpha=.25*p;gx.fillStyle=col;gx.beginPath();gx.arc(0,0,R*.28*p,0,7);gx.fill();gx.restore()}
+function gTick(t){if(!gOn)return;if(gd.clientWidth!==GW||gd.clientHeight!==GH)sizeG();gx.clearRect(0,0,GW,GH);const e=blooming?(t-bloomT0)/1000:0,R=Math.min(GW,GH)*.11;
+  ROSES.forEach((r,i)=>{const p=blooming?Math.min(1,Math.max(0,(e-i*.45)/1.6)):0,sw=Math.sin(t/900+i)*4,hx=r.hx*GW+sw,hy=r.hy*GH;
+    gx.strokeStyle="rgba(120,200,140,.55)";gx.lineWidth=2;gx.shadowBlur=0;gx.beginPath();gx.moveTo(r.bx*GW,GH*.98);gx.quadraticCurveTo((r.bx*GW+hx)/2+(i-3.5)*6,GH*.72,hx,hy+R*.2);gx.stroke();
+    if(p>0)drawRose(hx,hy,R*(.35+.65*p),r.k,p,r.col,t/1000);else{gx.fillStyle="rgba(255,143,176,.5)";gx.beginPath();gx.arc(hx,hy+R*.2,4,0,7);gx.fill()}});
+  if(blooming&&e>1&&Math.random()<.35)gpet.push({x:Math.random()*GW,y:-10,v:.6+Math.random()*1.2,s:4+Math.random()*5,p:Math.random()*6,c:ROSES[Math.random()*8|0].col});
+  gpet=gpet.filter(q=>q.y<GH+10);for(const q of gpet){q.y+=q.v;q.x+=Math.sin(t/600+q.p)*.6;gx.globalAlpha=.75;gx.fillStyle=q.c;gx.beginPath();gx.ellipse(q.x,q.y,q.s,q.s*.6,t/500+q.p,0,7);gx.fill()}gx.globalAlpha=1;
+  if(blooming&&e>5.4){let fs=Math.min(GW,GH)*.11;gx.font=`${fs}px "Great Vibes",cursive`;const tw=gx.measureText("Happy Anniversary, Meri Jaan").width;if(tw>GW*.88){fs*=GW*.88/tw;gx.font=`${fs}px "Great Vibes",cursive`}gx.textAlign="center";gx.fillStyle="#f3c98b";gx.globalAlpha=Math.min(1,(e-5.4)/1.2);gx.fillText("Happy Anniversary, Meri Jaan",GW/2,GH*.12+Math.min(GW,GH)*.06);gx.globalAlpha=1}
+  requestAnimationFrame(gTick)}
+new IntersectionObserver(([en])=>{gOn=en.isIntersecting;if(gOn)requestAnimationFrame(gTick)}).observe(gd);
+function bloom(){if(blooming)return;blooming=true;bloomT0=performance.now();$("#gtap").style.opacity=0;const r=gd.getBoundingClientRect();setTimeout(()=>{burst(r.left+r.width/2,r.top+r.height*.35,90,1)},3800)}
+gd.addEventListener("click",bloom);gd.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();bloom()}});
 
 /* ---------- hero fallback grid ---------- */
 $("#fallback").innerHTML=[13,4,20,9,16,24,26,21].map(i=>`<img src="md/${P[i][0]}" alt="" style="object-position:${pos(P[i])}">`).join("");
